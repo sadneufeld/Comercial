@@ -2624,6 +2624,31 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
                         </div>
                     </div>
 
+                    <!-- Filtro por monto del ticket -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-5">
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <div class="flex items-center gap-2"><h2 class="text-sm font-semibold text-slate-800">Monto del ticket</h2></div>
+                                <p class="text-xs text-slate-500 mt-1">Muestra solo los tickets cuyo total cobrado esté dentro del rango.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+                                <div>
+                                    <label for="montoMinFiltro" class="block text-xs font-medium text-slate-600 mb-1">Mínimo ($)</label>
+                                    <input id="montoMinFiltro" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sin mínimo" class="w-full border border-slate-300 rounded-lg shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="montoMaxFiltro" class="block text-xs font-medium text-slate-600 mb-1">Máximo ($)</label>
+                                    <input id="montoMaxFiltro" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sin máximo" class="w-full border border-slate-300 rounded-lg shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" id="btnAplicarMonto" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-md border border-indigo-600">Aplicar</button>
+                                <button type="button" id="btnLimpiarMonto" class="text-xs bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 px-3 py-2 rounded-md border border-slate-300">Limpiar</button>
+                            </div>
+                            <p id="amountFilterStatus" class="filter-status mt-1">Sin límite de monto: se muestran todos los tickets.</p>
+                        </div>
+                    </div>
+
                     <!-- Filtro de métodos de pago -->
                     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-5">
                         <div class="flex flex-col gap-3">
@@ -3430,6 +3455,7 @@ let selectedBranches = new Set();
 let selectedSupervisors = new Set();
 let selectedDateFrom = '', selectedDateTo = '';
 let selectedHourFrom = '', selectedHourTo = '';
+let selectedAmountMin = '', selectedAmountMax = '';
 let selectedFamilies = new Set(), selectedProducts = new Set(), selectedPaymentMethods = new Set();
 let allPaymentMethods = [], allProductNames = [];
 let chartInstances = {}, chartExportData = {};
@@ -4194,7 +4220,7 @@ function normalizarDatos(maestroRows,pagosRows){
   cargarFiltroSucursales(); seleccionarTodasSucursales(false); cargarFiltroSupervisores(); cargarFiltroProductos(); cargarFiltroFamilias(); cargarFiltroMetodosPago(); poblarFiltrosHora(); configurarRangoFechas(); resetSecondarySelections(); actualizarEstadosFiltros(); renderDashboard(); nfEnviarDatosAlWorker();
 }
 function parseHora(v){const s=String(v??'').trim().toUpperCase(); if(!s)return 0; if(s.includes('T')){const d=new Date(v);return Number.isNaN(d.getTime())?0:d.getHours();} const m=s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/); if(m){let h=Number(m[1]);if(m[3]==='AM'&&h===12)h=0;if(m[3]==='PM'&&h!==12)h+=12;return h;} const n=parseInt(s.split(':')[0],10);return Number.isFinite(n)?n:0;}
-function resetSecondarySelections(){selectedFamilies=new Set();selectedProducts=new Set();selectedPaymentMethods=new Set();selectedHourFrom='';selectedHourTo='';ticketsExcluirPromedio=0;excludedTicketFolios=new Set(); if(horaInicioFiltro)horaInicioFiltro.value='';if(horaFinFiltro)horaFinFiltro.value='';if(ticketsExcluirPromedioInput)ticketsExcluirPromedioInput.value='0';}
+function resetSecondarySelections(){reiniciarFiltroMonto();selectedFamilies=new Set();selectedProducts=new Set();selectedPaymentMethods=new Set();selectedHourFrom='';selectedHourTo='';ticketsExcluirPromedio=0;excludedTicketFolios=new Set(); if(horaInicioFiltro)horaInicioFiltro.value='';if(horaFinFiltro)horaFinFiltro.value='';if(ticketsExcluirPromedioInput)ticketsExcluirPromedioInput.value='0';}
 /* Los pagos con forma_pago "Cortesía" corresponden a los renglones MERMA COMANDA
    de MAESTRO: NO son venta cobrada. Aquí se separan de una vez, de modo que
    `rows`, `total` y `selected` sólo contienen cobro real, y `cortesia` alimenta
@@ -4231,7 +4257,12 @@ function rowPassesBase(d,opciones){
   const f=normalizarFecha(d.fecha); if(selectedDateFrom&&f<selectedDateFrom)return false;if(selectedDateTo&&f>selectedDateTo)return false;
   const h=num(d.hora); if(selectedHourFrom!==''&&h<Number(selectedHourFrom))return false;if(selectedHourTo!==''&&h>Number(selectedHourTo))return false;
   // El filtro de métodos de pago no aplica a las cortesías: no tienen método real.
-  if(!esCortesia){const pay=getTicketInfo(d.folio); if(selectedPaymentMethods.size && pay.selected<=0)return false;}
+  if(!esCortesia){const pay=getTicketInfo(d.folio); if(selectedPaymentMethods.size && pay.selected<=0)return false;
+    // Monto = total cobrado del ticket completo (sin Cortesía), aunque haya filtros de producto o pago.
+    if(selectedAmountMin!==''||selectedAmountMax!==''){const monto=Math.round(pay.total*100)/100;
+      if(selectedAmountMin!==''&&monto<Number(selectedAmountMin))return false;
+      if(selectedAmountMax!==''&&monto>Number(selectedAmountMax))return false;}
+  }
   return true;
 }
 function obtenerDatosFiltrados(){
@@ -4744,6 +4775,23 @@ function aplicarFiltroHorario(){const desde=horaInicioFiltro.value,hasta=horaFin
 function actualizarEstadoFiltroHorario(){if(!hourFilterStatus)return;hourFilterStatus.textContent=selectedHourFrom===''&&selectedHourTo===''?'Mostrando todo el día.':`Horario: ${String(selectedHourFrom||0).padStart(2,'0')}:00 a ${selectedHourTo===''?'23:59':String(Number(selectedHourTo)).padStart(2,'0')+':59'}`;}
 function actualizarEstadosFiltros(){actualizarEstadoFiltroHorario();actualizarEstadoFamilias();actualizarEstadoProducto();actualizarEstadoMetodosPago();actualizarEstadoExclusionPromedio();actualizarEstadoFiltro();}
 function actualizarEstadoFiltro(){if(!dateFilterStatus)return;dateFilterStatus.textContent=mainData.length?`Periodo: ${formatearFecha(selectedDateFrom)} al ${formatearFecha(selectedDateTo)} · ${(ultimoResumen?ultimoResumen.renglones:0).toLocaleString('es-MX')} renglones de producto.`:'Carga los datos para habilitar el rango.';}
+function actualizarEstadoFiltroMonto(){
+  const el=$('amountFilterStatus'); if(!el)return;
+  const a=selectedAmountMin,b=selectedAmountMax;
+  el.textContent=a===''&&b===''?'Sin límite de monto: se muestran todos los tickets.'
+    :a===''?`Tickets de hasta ${money(b)}.`:b===''?`Tickets desde ${money(a)}.`:`Tickets de ${money(a)} a ${money(b)}.`;
+}
+function aplicarFiltroMonto(){
+  const min=$('montoMinFiltro').value,max=$('montoMaxFiltro').value;
+  if(Number(min)<0||Number(max)<0)return alert('Los montos no pueden ser negativos.');
+  if(min!==''&&max!==''&&Number(min)>Number(max))return alert('El monto mínimo no puede ser mayor que el máximo.');
+  selectedAmountMin=min;selectedAmountMax=max;actualizarEstadoFiltroMonto();programarRenderDashboard();
+}
+function reiniciarFiltroMonto(){
+  selectedAmountMin='';selectedAmountMax='';
+  ['montoMinFiltro','montoMaxFiltro'].forEach(id=>{if($(id))$(id).value='';});
+  actualizarEstadoFiltroMonto();
+}
 function calcularTicketsExcluidos(data){if(!(ticketsExcluirPromedio>0))return new Set();const by=new Map();data.forEach(d=>{if(!by.has(d.folio))by.set(d.folio,0);by.set(d.folio,by.get(d.folio)+d._cobradoAsignado);});const arr=[...by.entries()].sort((a,b)=>a[1]-b[1]);const n=Math.min(ticketsExcluirPromedio,Math.floor(arr.length/2));const out=new Set();for(let i=0;i<n;i++){out.add(arr[i][0]);out.add(arr[arr.length-1-i][0]);}return out;}
 function applyExclusion(){ticketsExcluirPromedio=Math.max(0,parseInt(ticketsExcluirPromedioInput.value||0,10)||0);actualizarEstadoExclusionPromedio();programarRenderDashboard();}
 function limpiarExclusion(){ticketsExcluirPromedio=0;ticketsExcluirPromedioInput.value='0';actualizarEstadoExclusionPromedio();programarRenderDashboard();}
@@ -5037,7 +5085,7 @@ const nfEsperas=new Map();
 function nfNuevoWorkerCalculo(){
   const src=`'use strict';
 let mainData=[],mermaData=[],paymentByTicket=new Map(),mainRowsByTicket=new Map(),mermaRowsByTicket=new Map(),netoPorTicketMain=new Map(),netoPorTicketMerma=new Map(),ticketInfoCache=new Map(),ticketInfoSelKey='',catMap={};
-let selectedBranches=new Set(),selectedDateFrom='',selectedDateTo='',selectedHourFrom='',selectedHourTo='',selectedFamilies=new Set(),selectedProducts=new Set(),selectedPaymentMethods=new Set(),ticketsExcluirPromedio=0,version=0;
+let selectedBranches=new Set(),selectedDateFrom='',selectedDateTo='',selectedHourFrom='',selectedHourTo='',selectedAmountMin='',selectedAmountMax='',selectedFamilies=new Set(),selectedProducts=new Set(),selectedPaymentMethods=new Set(),ticketsExcluirPromedio=0,version=0;
 const fechaNormalizadaCache=new Map(),diaSemanaCache=new Map();
 ${NF_FUNCIONES_CALCULO.map(f=>f.toString()).join('\n')}
 onmessage=e=>{const m=e.data;
@@ -5045,7 +5093,7 @@ onmessage=e=>{const m=e.data;
     mainRowsByTicket=ticketRowsMap(mainData);mermaRowsByTicket=ticketRowsMap(mermaData);netoPorTicketMain=netoPorTicket(mainRowsByTicket);netoPorTicketMerma=netoPorTicket(mermaRowsByTicket);
     postMessage({tipo:'listo',version});return;}
   if(m.tipo==='calcular'){const f=m.filtros;
-    selectedBranches=new Set(f.branches);selectedDateFrom=f.dateFrom;selectedDateTo=f.dateTo;selectedHourFrom=f.hourFrom;selectedHourTo=f.hourTo;
+    selectedBranches=new Set(f.branches);selectedDateFrom=f.dateFrom;selectedDateTo=f.dateTo;selectedHourFrom=f.hourFrom;selectedHourTo=f.hourTo;selectedAmountMin=f.amountMin;selectedAmountMax=f.amountMax;
     selectedFamilies=new Set(f.families);selectedProducts=new Set(f.products);selectedPaymentMethods=new Set(f.payments);ticketsExcluirPromedio=f.excluir;
     try{const res=calcularResumen();postMessage({tipo:'resumen',id:m.id,version,res});}catch(err){postMessage({tipo:'error',id:m.id,mensaje:String(err&&err.message||err)});}}
 };`;
@@ -5071,7 +5119,7 @@ function nfEnviarDatosAlWorker(){
   try{nfWorker.postMessage({tipo:'datos',version:nfDatosVersion,main:mainData,merma:mermaData,pagos:paymentByTicket,catMap});}
   catch(e){console.warn('[Neufeld] No se pudieron enviar los datos al worker.',e&&e.message||e);nfDescartarWorker();}
 }
-function nfFiltrosActuales(){return {branches:[...selectedBranches],dateFrom:selectedDateFrom,dateTo:selectedDateTo,hourFrom:selectedHourFrom,hourTo:selectedHourTo,families:[...selectedFamilies],products:[...selectedProducts],payments:[...selectedPaymentMethods],excluir:ticketsExcluirPromedio};}
+function nfFiltrosActuales(){return {branches:[...selectedBranches],dateFrom:selectedDateFrom,dateTo:selectedDateTo,hourFrom:selectedHourFrom,hourTo:selectedHourTo,amountMin:selectedAmountMin,amountMax:selectedAmountMax,families:[...selectedFamilies],products:[...selectedProducts],payments:[...selectedPaymentMethods],excluir:ticketsExcluirPromedio};}
 function calcularResumenAsync(){
   if(!(nfWorker&&nfWorkerListo))return Promise.resolve({res:calcularResumen(),version:nfDatosVersion});
   const id=++nfPeticion;
@@ -5351,6 +5399,7 @@ function iconForFilterTitle(title){
   if(t.includes('producto')) return NF_ICON('search');
   if(t.includes('horario')) return NF_ICON('clock');
   if(t.includes('método')||t.includes('metodo')) return NF_ICON('card');
+  if(t.includes('monto')) return NF_ICON('receipt');
   if(t.includes('pico')) return NF_ICON('lineChart');
   return NF_ICON('sliders');
 }
@@ -5717,6 +5766,7 @@ function resetAllFilters(){
   selectedPaymentMethods=new Set();
   selectedDateFrom=''; selectedDateTo='';
   selectedHourFrom=''; selectedHourTo='';
+  reiniciarFiltroMonto();
   ticketsExcluirPromedio=0; excludedTicketFolios=new Set();
   if(fechaInicio)fechaInicio.value=''; if(fechaFin)fechaFin.value='';
   if(horaInicioFiltro)horaInicioFiltro.value=''; if(horaFinFiltro)horaFinFiltro.value='';
@@ -5768,6 +5818,8 @@ function setupListeners(){
   fechaInicio?.addEventListener('change',aplicarFiltroFechas);fechaFin?.addEventListener('change',aplicarFiltroFechas);horaInicioFiltro?.addEventListener('change',aplicarFiltroHorario);horaFinFiltro?.addEventListener('change',aplicarFiltroHorario);
   btnTodoElMes?.addEventListener('click',()=>{configurarRangoFechas();programarRenderDashboard()});btnTodoElDia?.addEventListener('click',()=>{selectedHourFrom='';selectedHourTo='';horaInicioFiltro.value='';horaFinFiltro.value='';actualizarEstadoFiltroHorario();programarRenderDashboard()});
   btnTodasFamilias?.addEventListener('click',seleccionarTodasFamilias);btnLimpiarFamilias?.addEventListener('click',limpiarFamilias);btnClearProductSearch?.addEventListener('click',limpiarBusquedaProducto);btnClearSelectedProducts?.addEventListener('click',limpiarProductosSeleccionados);productSearch?.addEventListener('input',actualizarSugerenciasProductos);productSearch?.addEventListener('focus',actualizarSugerenciasProductos);btnTodosMetodosPago?.addEventListener('click',seleccionarTodosMetodosPago);btnLimpiarMetodosPago?.addEventListener('click',limpiarMetodosPago);
+  $('btnAplicarMonto')?.addEventListener('click',aplicarFiltroMonto);$('btnLimpiarMonto')?.addEventListener('click',()=>{reiniciarFiltroMonto();programarRenderDashboard();});
+  ['montoMinFiltro','montoMaxFiltro'].forEach(id=>$(id)?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicarFiltroMonto();}}));
   ticketsExcluirPromedioInput?.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});$('btnAplicarExclusionPromedio')?.addEventListener('click',applyExclusion);$('btnLimpiarExclusionPromedio')?.addEventListener('click',limpiarExclusion);
   $('retSemanaModo')?.addEventListener('change',e=>{modoRetSemana=e.target.value;renderRetSemana();});$('vendedorCCToggle')?.addEventListener('click',()=>{vendedoresExcluirCC=!vendedoresExcluirCC;renderVendedoresDesdeData();});$('topClientesSelector')?.addEventListener('change',e=>{topClientesLimit=Number(e.target.value)||15;renderTopClientes();});$('topProductosSelector')?.addEventListener('change',e=>{topProductosLimit=Number(e.target.value)||10;renderTopProductos()});$('evolucionMetricaModo')?.addEventListener('change',e=>{metricaEvolucion=e.target.value==='unidades'?'unidades':'ingreso';renderGraficaEvolucionTemporal()});$('diaSemanaModo')?.addEventListener('change',e=>{modoDiaSemana=e.target.value==='promedio'?'promedio':'total';renderGraficaDiasSemana()});$('horaModo')?.addEventListener('change',e=>{modoHora=e.target.value==='promedio'?'promedio':'total';renderGraficaHoras()});
   document.addEventListener('click',e=>{if(!e.target.closest('#productSearch')&&!e.target.closest('#productSuggestions'))productSuggestions?.classList.add('hidden')});
