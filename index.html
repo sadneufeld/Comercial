@@ -1637,6 +1637,14 @@
       outline: none !important;
     }
     [data-theme="dark"] input[type="date"] { color-scheme: dark; }
+    #calendarioDias{border:1px solid rgba(100,116,139,.3);border-radius:12px;padding:10px;margin-top:12px}
+    #calendarioDias .cal-mes{font-size:12.5px;font-weight:600;text-align:center;margin:8px 0 6px}
+    #calendarioDias .cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    #calendarioDias .cal-dow{font-size:10.5px;text-align:center;opacity:.6}
+    #calendarioDias .cal-dias button.cal-dia{height:30px;padding:0!important;border:1px solid rgba(100,116,139,.3);border-radius:8px;background:transparent;color:inherit;font-size:12px!important;cursor:pointer}
+    #calendarioDias .cal-dias button.cal-dia:hover:not(:disabled){background:rgba(79,70,229,.14)}
+    #calendarioDias .cal-dias button.cal-dia.sel{background:#4f46e5;border-color:#4f46e5;color:#fff}
+    #calendarioDias .cal-dias button.cal-dia:disabled{opacity:.3;cursor:default}
     [data-theme="dark"] .sidebar-reset-button-inline { border-color: #485368 !important; }
     [data-theme="dark"] .easter-egg-card { background: #161a23 !important; border-color: #262c38 !important; }
     [data-theme="dark"] .easter-egg-icon { background: linear-gradient(135deg,#1d2044,#232a56) !important; }
@@ -2549,7 +2557,16 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" id="btnTodoElMes" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-sm font-medium">Todo el mes</button>
+                                <button type="button" id="btnDiasEspecificos" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-sm font-medium">Días específicos</button>
 
+                            </div>
+                        </div>
+                        <div id="calendarioDias" class="hidden">
+                            <p class="text-xs text-slate-500">Toca los días que quieres ver. Al aplicarlos sustituyen al rango Desde/Hasta; «Todo el mes» regresa al rango.</p>
+                            <div id="calendarioDiasMeses"></div>
+                            <div class="flex gap-2 mt-3">
+                                <button type="button" id="btnAplicarDias" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-md border border-indigo-600">Aplicar</button>
+                                <button type="button" id="btnQuitarDias" class="text-xs bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 px-3 py-2 rounded-md border border-slate-300">Quitar selección</button>
                             </div>
                         </div>
                         <p id="dateFilterStatus" class="filter-status mt-2">Carga los datos para habilitar el rango.</p>
@@ -3454,6 +3471,7 @@ let paymentByTicket = new Map();
 let selectedBranches = new Set();
 let selectedSupervisors = new Set();
 let selectedDateFrom = '', selectedDateTo = '';
+let selectedDates = new Set(), borradorDias = new Set();
 let selectedHourFrom = '', selectedHourTo = '';
 let selectedAmountMin = '', selectedAmountMax = '';
 let selectedFamilies = new Set(), selectedProducts = new Set(), selectedPaymentMethods = new Set();
@@ -4254,7 +4272,7 @@ function metodosDePagoCargados(){const s=new Set();mainRowsByTicket.forEach((_,f
 function rowPassesBase(d,opciones){
   const esCortesia=!!(opciones&&opciones.cortesia);
   const suc=d.sucursalNom; if(!selectedBranches.has(suc))return false;
-  const f=normalizarFecha(d.fecha); if(selectedDateFrom&&f<selectedDateFrom)return false;if(selectedDateTo&&f>selectedDateTo)return false;
+  const f=normalizarFecha(d.fecha); if(selectedDates.size){if(!selectedDates.has(f))return false;}else{if(selectedDateFrom&&f<selectedDateFrom)return false;if(selectedDateTo&&f>selectedDateTo)return false;}
   const h=num(d.hora); if(selectedHourFrom!==''&&h<Number(selectedHourFrom))return false;if(selectedHourTo!==''&&h>Number(selectedHourTo))return false;
   // El filtro de métodos de pago no aplica a las cortesías: no tienen método real.
   if(!esCortesia){const pay=getTicketInfo(d.folio); if(selectedPaymentMethods.size && pay.selected<=0)return false;
@@ -4768,13 +4786,53 @@ function seleccionarTodosMetodosPago(){selectedPaymentMethods=new Set(allPayment
 function limpiarMetodosPago(){selectedPaymentMethods.clear();actualizarBotonesMetodosPago();actualizarEstadoMetodosPago();programarRenderDashboard();}
 
 function poblarFiltrosHora(){if(!horaInicioFiltro)return;horaInicioFiltro.innerHTML='<option value="">00:00</option>'+Array.from({length:24},(_,h)=>`<option value="${h}">${String(h).padStart(2,'0')}:00</option>`).join('');horaFinFiltro.innerHTML='<option value="">23:59</option>'+Array.from({length:24},(_,h)=>`<option value="${h}">${String(h).padStart(2,'0')}:59</option>`).join('');}
-function configurarRangoFechas(){const fs=mainData.map(d=>normalizarFecha(d.fecha)).filter(Boolean).sort();if(!fs.length)return;selectedDateFrom=fs[0];selectedDateTo=fs[fs.length-1];fechaInicio.value=fs[0];fechaFin.value=fs[fs.length-1];fechaInicio.min=fs[0];fechaInicio.max=fs[fs.length-1];fechaFin.min=fs[0];fechaFin.max=fs[fs.length-1];actualizarEstadoFiltro();}
+function configurarRangoFechas(){const fs=mainData.map(d=>normalizarFecha(d.fecha)).filter(Boolean).sort();if(!fs.length)return;reiniciarDiasEspecificos();selectedDateFrom=fs[0];selectedDateTo=fs[fs.length-1];fechaInicio.value=fs[0];fechaFin.value=fs[fs.length-1];fechaInicio.min=fs[0];fechaInicio.max=fs[fs.length-1];fechaFin.min=fs[0];fechaFin.max=fs[fs.length-1];actualizarEstadoFiltro();}
+/* ===== Días específicos (calendario) =====
+   Con días elegidos, estos sustituyen al rango Desde/Hasta (que se bloquea). Quitar la selección o «Todo el mes» regresa al rango. */
+function reiniciarDiasEspecificos(){selectedDates=new Set();borradorDias=new Set();sincronizarModoDias();}
+function sincronizarModoDias(){
+  const on=selectedDates.size>0;
+  [fechaInicio,fechaFin].forEach(i=>{if(i){i.disabled=on;i.style.opacity=on?'.5':'';}});
+  const b=$('btnDiasEspecificos'); if(b)b.textContent=on?`Días específicos (${selectedDates.size})`:'Días específicos';
+  const p=$('calendarioDias'); if(p&&!p.classList.contains('hidden'))renderCalendarioDias();
+}
+function renderCalendarioDias(){
+  const cont=$('calendarioDiasMeses'); if(!cont)return;
+  const conDatos=new Set(); mainData.forEach(d=>{const f=normalizarFecha(d.fecha);if(f)conDatos.add(f);});
+  const fs=[...conDatos].sort();
+  if(!fs.length){cont.innerHTML='<p class="text-xs text-slate-500 mt-2">Carga los datos para elegir días.</p>';return;}
+  let [y,m]=fs[0].split('-').map(Number); const [yf,mf]=fs[fs.length-1].split('-').map(Number);
+  let html='';
+  while(y<yf||(y===yf&&m<=mf)){
+    const primero=new Date(y,m-1,1).getDay(), n=diasEnMes(m,y);
+    html+=`<div class="cal-mes">${NOMBRES_MESES[m-1]} ${y}</div><div class="cal-dias">${['D','L','M','M','J','V','S'].map(x=>`<div class="cal-dow">${x}</div>`).join('')}${'<div></div>'.repeat(primero)}`;
+    for(let d=1;d<=n;d++){const f=isoFecha(y,m,d);html+=`<button type="button" class="cal-dia${borradorDias.has(f)?' sel':''}" data-fecha="${f}"${conDatos.has(f)?'':' disabled'}>${d}</button>`;}
+    html+='</div>';
+    if(++m>12){m=1;y++;}
+  }
+  cont.innerHTML=html;
+}
+function alternarCalendarioDias(){
+  const p=$('calendarioDias'); if(!p)return;
+  const abrir=p.classList.contains('hidden');
+  if(abrir){borradorDias=new Set(selectedDates);renderCalendarioDias();}
+  p.classList.toggle('hidden',!abrir);
+}
+function aplicarDiasEspecificos(){
+  selectedDates=new Set(borradorDias);
+  $('calendarioDias')?.classList.add('hidden');
+  sincronizarModoDias();actualizarEstadoFiltro();programarRenderDashboard();
+}
+function quitarDiasEspecificos(){
+  const habia=selectedDates.size>0; borradorDias=new Set(); selectedDates=new Set(); sincronizarModoDias();
+  if(habia){actualizarEstadoFiltro();programarRenderDashboard();}
+}
 function aplicarFiltroFechas(){const a=normalizarFecha(fechaInicio.value),b=normalizarFecha(fechaFin.value);if(a&&b&&a>b){fechaInicio.value=selectedDateFrom;fechaFin.value=selectedDateTo;return alert('La fecha Desde no puede ser posterior a Hasta.');}selectedDateFrom=a;selectedDateTo=b;actualizarEstadoFiltro();programarRenderDashboard();}
 /* Se valida con los valores NUEVOS de los selectores; si el rango no es válido se restauran los anteriores. */
 function aplicarFiltroHorario(){const desde=horaInicioFiltro.value,hasta=horaFinFiltro.value;if(desde!==''&&hasta!==''&&Number(desde)>Number(hasta)){horaInicioFiltro.value=selectedHourFrom;horaFinFiltro.value=selectedHourTo;return alert('La hora Desde no puede ser posterior a Hasta.');}selectedHourFrom=desde;selectedHourTo=hasta;actualizarEstadoFiltroHorario();programarRenderDashboard();}
 function actualizarEstadoFiltroHorario(){if(!hourFilterStatus)return;hourFilterStatus.textContent=selectedHourFrom===''&&selectedHourTo===''?'Mostrando todo el día.':`Horario: ${String(selectedHourFrom||0).padStart(2,'0')}:00 a ${selectedHourTo===''?'23:59':String(Number(selectedHourTo)).padStart(2,'0')+':59'}`;}
 function actualizarEstadosFiltros(){actualizarEstadoFiltroHorario();actualizarEstadoFamilias();actualizarEstadoProducto();actualizarEstadoMetodosPago();actualizarEstadoExclusionPromedio();actualizarEstadoFiltro();}
-function actualizarEstadoFiltro(){if(!dateFilterStatus)return;dateFilterStatus.textContent=mainData.length?`Periodo: ${formatearFecha(selectedDateFrom)} al ${formatearFecha(selectedDateTo)} · ${(ultimoResumen?ultimoResumen.renglones:0).toLocaleString('es-MX')} renglones de producto.`:'Carga los datos para habilitar el rango.';}
+function actualizarEstadoFiltro(){if(!dateFilterStatus)return;dateFilterStatus.textContent=mainData.length&&selectedDates.size?`Días elegidos (${selectedDates.size}): ${[...selectedDates].sort().map(f=>f.slice(8)+'/'+f.slice(5,7)).join(', ')} · ${(ultimoResumen?ultimoResumen.renglones:0).toLocaleString('es-MX')} renglones de producto.`:mainData.length?`Periodo: ${formatearFecha(selectedDateFrom)} al ${formatearFecha(selectedDateTo)} · ${(ultimoResumen?ultimoResumen.renglones:0).toLocaleString('es-MX')} renglones de producto.`:'Carga los datos para habilitar el rango.';}
 function actualizarEstadoFiltroMonto(){
   const el=$('amountFilterStatus'); if(!el)return;
   const a=selectedAmountMin,b=selectedAmountMax;
@@ -5085,7 +5143,7 @@ const nfEsperas=new Map();
 function nfNuevoWorkerCalculo(){
   const src=`'use strict';
 let mainData=[],mermaData=[],paymentByTicket=new Map(),mainRowsByTicket=new Map(),mermaRowsByTicket=new Map(),netoPorTicketMain=new Map(),netoPorTicketMerma=new Map(),ticketInfoCache=new Map(),ticketInfoSelKey='',catMap={};
-let selectedBranches=new Set(),selectedDateFrom='',selectedDateTo='',selectedHourFrom='',selectedHourTo='',selectedAmountMin='',selectedAmountMax='',selectedFamilies=new Set(),selectedProducts=new Set(),selectedPaymentMethods=new Set(),ticketsExcluirPromedio=0,version=0;
+let selectedBranches=new Set(),selectedDateFrom='',selectedDateTo='',selectedDates=new Set(),selectedHourFrom='',selectedHourTo='',selectedAmountMin='',selectedAmountMax='',selectedFamilies=new Set(),selectedProducts=new Set(),selectedPaymentMethods=new Set(),ticketsExcluirPromedio=0,version=0;
 const fechaNormalizadaCache=new Map(),diaSemanaCache=new Map();
 ${NF_FUNCIONES_CALCULO.map(f=>f.toString()).join('\n')}
 onmessage=e=>{const m=e.data;
@@ -5093,7 +5151,7 @@ onmessage=e=>{const m=e.data;
     mainRowsByTicket=ticketRowsMap(mainData);mermaRowsByTicket=ticketRowsMap(mermaData);netoPorTicketMain=netoPorTicket(mainRowsByTicket);netoPorTicketMerma=netoPorTicket(mermaRowsByTicket);
     postMessage({tipo:'listo',version});return;}
   if(m.tipo==='calcular'){const f=m.filtros;
-    selectedBranches=new Set(f.branches);selectedDateFrom=f.dateFrom;selectedDateTo=f.dateTo;selectedHourFrom=f.hourFrom;selectedHourTo=f.hourTo;selectedAmountMin=f.amountMin;selectedAmountMax=f.amountMax;
+    selectedBranches=new Set(f.branches);selectedDateFrom=f.dateFrom;selectedDateTo=f.dateTo;selectedDates=new Set(f.dates||[]);selectedHourFrom=f.hourFrom;selectedHourTo=f.hourTo;selectedAmountMin=f.amountMin;selectedAmountMax=f.amountMax;
     selectedFamilies=new Set(f.families);selectedProducts=new Set(f.products);selectedPaymentMethods=new Set(f.payments);ticketsExcluirPromedio=f.excluir;
     try{const res=calcularResumen();postMessage({tipo:'resumen',id:m.id,version,res});}catch(err){postMessage({tipo:'error',id:m.id,mensaje:String(err&&err.message||err)});}}
 };`;
@@ -5119,7 +5177,7 @@ function nfEnviarDatosAlWorker(){
   try{nfWorker.postMessage({tipo:'datos',version:nfDatosVersion,main:mainData,merma:mermaData,pagos:paymentByTicket,catMap});}
   catch(e){console.warn('[Neufeld] No se pudieron enviar los datos al worker.',e&&e.message||e);nfDescartarWorker();}
 }
-function nfFiltrosActuales(){return {branches:[...selectedBranches],dateFrom:selectedDateFrom,dateTo:selectedDateTo,hourFrom:selectedHourFrom,hourTo:selectedHourTo,amountMin:selectedAmountMin,amountMax:selectedAmountMax,families:[...selectedFamilies],products:[...selectedProducts],payments:[...selectedPaymentMethods],excluir:ticketsExcluirPromedio};}
+function nfFiltrosActuales(){return {branches:[...selectedBranches],dateFrom:selectedDateFrom,dateTo:selectedDateTo,dates:[...selectedDates],hourFrom:selectedHourFrom,hourTo:selectedHourTo,amountMin:selectedAmountMin,amountMax:selectedAmountMax,families:[...selectedFamilies],products:[...selectedProducts],payments:[...selectedPaymentMethods],excluir:ticketsExcluirPromedio};}
 function calcularResumenAsync(){
   if(!(nfWorker&&nfWorkerListo))return Promise.resolve({res:calcularResumen(),version:nfDatosVersion});
   const id=++nfPeticion;
@@ -5818,6 +5876,8 @@ function setupListeners(){
   fechaInicio?.addEventListener('change',aplicarFiltroFechas);fechaFin?.addEventListener('change',aplicarFiltroFechas);horaInicioFiltro?.addEventListener('change',aplicarFiltroHorario);horaFinFiltro?.addEventListener('change',aplicarFiltroHorario);
   btnTodoElMes?.addEventListener('click',()=>{configurarRangoFechas();programarRenderDashboard()});btnTodoElDia?.addEventListener('click',()=>{selectedHourFrom='';selectedHourTo='';horaInicioFiltro.value='';horaFinFiltro.value='';actualizarEstadoFiltroHorario();programarRenderDashboard()});
   btnTodasFamilias?.addEventListener('click',seleccionarTodasFamilias);btnLimpiarFamilias?.addEventListener('click',limpiarFamilias);btnClearProductSearch?.addEventListener('click',limpiarBusquedaProducto);btnClearSelectedProducts?.addEventListener('click',limpiarProductosSeleccionados);productSearch?.addEventListener('input',actualizarSugerenciasProductos);productSearch?.addEventListener('focus',actualizarSugerenciasProductos);btnTodosMetodosPago?.addEventListener('click',seleccionarTodosMetodosPago);btnLimpiarMetodosPago?.addEventListener('click',limpiarMetodosPago);
+  $('btnDiasEspecificos')?.addEventListener('click',alternarCalendarioDias);$('btnAplicarDias')?.addEventListener('click',aplicarDiasEspecificos);$('btnQuitarDias')?.addEventListener('click',quitarDiasEspecificos);
+  $('calendarioDiasMeses')?.addEventListener('click',e=>{const b=e.target.closest('button.cal-dia');if(!b||b.disabled)return;const f=b.dataset.fecha;if(borradorDias.has(f))borradorDias.delete(f);else borradorDias.add(f);b.classList.toggle('sel',borradorDias.has(f));});
   $('btnAplicarMonto')?.addEventListener('click',aplicarFiltroMonto);$('btnLimpiarMonto')?.addEventListener('click',()=>{reiniciarFiltroMonto();programarRenderDashboard();});
   ['montoMinFiltro','montoMaxFiltro'].forEach(id=>$(id)?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicarFiltroMonto();}}));
   ticketsExcluirPromedioInput?.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});$('btnAplicarExclusionPromedio')?.addEventListener('click',applyExclusion);$('btnLimpiarExclusionPromedio')?.addEventListener('click',limpiarExclusion);
