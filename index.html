@@ -961,10 +961,6 @@
       gap: 8px !important;
     }
     .analysis-sidebar-scroll #advancedFiltersContent>.advanced-filter-inner { gap: 14px !important; }
-    #metaSidebarMount > * + *,
-    #returnsSidebarMount > * + * {
-      margin-top: 14px !important;
-    }
     .meta-filter-status-row {
       display: flex;
       align-items: center;
@@ -2837,7 +2833,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
             </div>
             <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Call Center vs. Venta en Tienda por Sucursal</h3>
-                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaCallCenterBody"><span class="download-icon">↓</span></button>
+                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaCallCenterBody"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-4">Pedidos, ingresos y ticket promedio de Call Center en cada sucursal, frente a lo que generó con su propia venta en tienda y el porcentaje que representa el Call Center del total.</p>
                 <div class="overflow-y-auto max-h-[420px]">
                     <table class="w-full text-sm text-left text-slate-600 table-row-hover">
@@ -2901,7 +2897,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden">
                 <h3 id="tituloUnidadesProductos" class="text-lg font-semibold text-slate-800 mb-1">Top 10 - Unidades Vendidas por Producto</h3>
-                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaUnidadesProductosBody"><span class="download-icon">↓</span></button>
+                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaUnidadesProductosBody"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-4">Productos con mayor cantidad de unidades vendidas.</p>
                 <div class="overflow-x-auto overflow-y-auto max-h-[420px]">
                     <table class="w-full text-sm text-left text-slate-600 table-row-hover">
@@ -2930,7 +2926,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1">Productos de Cortesía, Donación y Degustación</h3>
-                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaMermaProductosBody"><span class="download-icon">↓</span></button>
+                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaMermaProductosBody"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-4">Productos entregados como cortesía, donación o degustación, ordenados por unidades.</p>
                 <div class="overflow-x-auto overflow-y-auto max-h-[420px]">
                     <table class="w-full text-sm text-left text-slate-600 table-row-hover">
@@ -2957,7 +2953,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Cortesías vs. Venta por Sucursal</h3>
-                <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaMermaSucursalBody"><span class="download-icon">↓</span></button>
+                <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaMermaSucursalBody"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-4">Valor de lo entregado como cortesía, donación o degustación en cada sucursal y qué porcentaje representa frente a su venta.</p>
                 <div class="overflow-y-auto max-h-[420px]">
                     <table class="w-full text-sm text-left text-slate-600 table-row-hover">
@@ -2986,7 +2982,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1">Ingresos por Promoción</h3>
-                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaPromocionesBody"><span class="download-icon">↓</span></button>
+                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaPromocionesBody"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-4">Ingreso y cantidad de tickets asociados a cada promoción.</p>
                 <div class="overflow-y-auto max-h-[420px]">
                     <table class="w-full text-sm text-left text-slate-600 table-row-hover">
@@ -3000,7 +2996,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
             </div>
             <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1">Ingresos por Vendedor</h3>
-                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaVendedoresBody"><span class="download-icon">↓</span></button>
+                 <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaVendedoresBody"><span class="download-icon">↓</span></button>
                 <p id="descVendedores" class="text-sm text-slate-500 mb-3">Ingresos, tickets y ticket promedio de cada vendedor.</p>
                 <div class="mb-3"><button type="button" id="vendedorCCToggle" class="chart-sort-btn" aria-pressed="false" title="Alterna entre incluir o excluir los tickets de pedidos de Call Center">📞 Pedidos Call Center: Incluidos</button></div>
                 <div class="overflow-y-auto max-h-[420px]">
@@ -3020,14 +3016,14 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div class="chart-card-animate dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-y-auto max-h-[400px]">
                 <h3 id="tituloTopClientes" class="text-lg font-semibold text-slate-800 mb-1 pr-10">Top 15 Clientes</h3>
-                <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-list-download="listClientesNormales"><span class="download-icon">↓</span></button>
+                <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-list-download="listClientesNormales"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-3">Clientes con mayor consumo.</p>
                 <div class="flex items-center gap-2 mb-3"><label for="topClientesSelector" class="text-xs font-medium text-slate-600">Mostrar</label><select id="topClientesSelector" class="border border-slate-300 rounded-lg shadow-sm py-1.5 px-2.5 text-sm bg-white focus:ring-indigo-500 focus:border-indigo-500"><option value="5">Top 5</option><option value="10">Top 10</option><option value="15" selected>Top 15</option><option value="20">Top 20</option><option value="25">Top 25</option><option value="30">Top 30</option><option value="50">Top 50</option><option value="100">Top 100</option></select></div>
                 <ul id="listClientesNormales" class="divide-y divide-slate-100"></ul>
             </div>
             <div class="chart-card-animate dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-y-auto max-h-[400px]">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Top Supervisores</h3>
-                <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-list-download="listSupervisores"><span class="download-icon">↓</span></button>
+                <button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-list-download="listSupervisores"><span class="download-icon">↓</span></button>
                 <p class="text-sm text-slate-500 mb-4">Ingreso acumulado por zona.</p>
                 <ul id="listSupervisores" class="divide-y divide-slate-100"></ul>
             </div>
@@ -3090,12 +3086,34 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
                 </div>
             </details>
             <details class="filter-accordion">
-                <summary><span><span class="filter-summary-icon" aria-hidden="true"><svg class="nf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/></svg></span><span>Familias y productos</span></span><span class="accordion-chevron">⌄</span></summary>
+                <summary><span><span class="filter-summary-icon" aria-hidden="true"><svg class="nf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l9 9-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><span>Familias de productos</span></span><span class="accordion-chevron">⌄</span></summary>
                 <div class="filter-accordion-body">
-                    <div class="flex items-center justify-between gap-2 mb-2"><p class="text-xs text-slate-500">Sin selección = todas las familias.</p><button type="button" id="retFamTodas" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-md border border-slate-200">Todas</button></div>
-                    <div id="retFamilyButtons" class="filter-scroll flex flex-wrap content-start gap-1.5 p-2 border border-slate-200 rounded-lg bg-slate-50 min-h-[46px]"><span class="text-xs text-slate-400 p-2">Carga los datos para ver las familias.</span></div>
-                    <label for="retProductSearch" class="block text-xs font-medium text-slate-600 mt-3 mb-1">Buscar producto</label>
-                    <input id="retProductSearch" type="search" placeholder="Ej. tiramisu, gelatina..." class="w-full border border-slate-300 rounded-lg shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2"><span class="text-lg"><svg class="nf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l9 9-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><h2 class="text-sm font-semibold text-slate-800">Familias de productos</h2></div>
+                                <div class="flex gap-2">
+                                    <button type="button" id="retFamTodas" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-md border border-slate-200">Todas</button>
+                                    <button type="button" id="retFamLimpiar" class="text-xs bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 px-3 py-1.5 rounded-md border border-slate-300">Limpiar</button>
+                                </div>
+                            </div>
+                            <div id="retFamilyButtons" class="family-button-row flex flex-wrap content-start gap-1.5 p-2 border border-slate-200 rounded-lg bg-slate-50 min-h-[46px]"><span class="text-xs text-slate-400 p-2">Carga los datos para ver las familias.</span></div>
+                            <p id="retFamilyFilterStatus" class="filter-status mt-1">Carga los datos para habilitar el filtro de familias.</p>
+                        </div>
+                        <div>
+                            <label for="retProductSearch" class="block text-sm font-semibold text-slate-800 mb-2"><svg class="nf-ico nf-label-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>Buscar producto específico</label>
+                            <div class="flex flex-col md:flex-row gap-2">
+                                <div class="relative flex-1">
+                                    <input id="retProductSearch" type="text" autocomplete="off" placeholder="Escribe el nombre del producto..." class="w-full border border-slate-300 rounded-lg shadow-sm py-2.5 px-3 pr-10 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <button type="button" id="retClearProductSearch" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-lg" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">×</button>
+                                </div>
+                                <button type="button" id="retClearSelectedProducts" class="shrink-0 px-4 py-2.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 text-sm font-medium transition-colors">Quitar todas las selecciones</button>
+                            </div>
+                            <div id="retProductSuggestions" class="hidden mt-2 max-h-60 overflow-y-auto border border-slate-200 rounded-lg bg-white shadow-sm"></div>
+                            <div id="retSelectedProductChips" class="flex flex-wrap gap-2 mt-2"></div>
+                            <p id="retProductFilterStatus" class="filter-status mt-1">Sin productos específicos seleccionados.</p>
+                        </div>
+                    </div>
                 </div>
             </details>
         </div>
@@ -3147,13 +3165,13 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
             </section>
             <div class="dashboard-section-kicker">Productos</div>
             <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                <div class="lg:col-span-2"><div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaRetProductosBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Productos más devueltos</h3><p class="text-sm text-slate-500 mb-4">Ordenados por piezas. «% de lo vendido» compara contra las unidades vendidas del mismo producto.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3 text-center w-12">#</th><th scope="col" class="py-3 px-3">Producto</th><th scope="col" class="py-3 px-3">Familia</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Monto</th><th scope="col" class="py-3 px-3 text-right">% de lo vendido</th><th scope="col" class="py-3 px-3 text-center">Sucursales</th></tr></thead><tbody id="tablaRetProductosBody" class="divide-y divide-slate-100"></tbody></table></div></div></div>
+                <div class="lg:col-span-2"><div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetProductosBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Productos más devueltos</h3><p class="text-sm text-slate-500 mb-4">Ordenados por piezas. «% de lo vendido» compara contra las unidades vendidas del mismo producto.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3 text-center w-12">#</th><th scope="col" class="py-3 px-3">Producto</th><th scope="col" class="py-3 px-3">Familia</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Monto</th><th scope="col" class="py-3 px-3 text-right">% de lo vendido</th><th scope="col" class="py-3 px-3 text-center">Sucursales</th></tr></thead><tbody id="tablaRetProductosBody" class="divide-y divide-slate-100"></tbody></table></div></div></div>
                 <div class="dashboard-card bg-white rounded-xl shadow-sm border border-slate-200 p-5"><h3 class="text-lg font-semibold text-slate-800 mb-1">Devoluciones por familia</h3><p class="text-sm text-slate-500 mb-4">Participación del monto devuelto.</p><div class="chart-container"><canvas id="chartRetFamilia"></canvas></div></div>
             </section>
             <section class="space-y-6 mb-6">
-                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaRetProdSucBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Producto más devuelto por sucursal</h3><p class="text-sm text-slate-500 mb-4">El producto con más piezas devueltas en cada sucursal.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Producto</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Monto</th><th scope="col" class="py-3 px-3 text-right">Peso en la sucursal</th></tr></thead><tbody id="tablaRetProdSucBody" class="divide-y divide-slate-100"></tbody></table></div></div>
-                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaRetSucursalBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Resumen por sucursal</h3><p class="text-sm text-slate-500 mb-4">Devolución frente a la venta de cada sucursal. En rojo, con ⚠: supera el 3% máximo permitido; en ámbar: está cerca del límite; en verde: dentro de lo permitido.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Supervisor</th><th scope="col" class="py-3 px-3 text-center">Folios</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Devuelto</th><th scope="col" class="py-3 px-3 text-right">Venta</th><th scope="col" class="py-3 px-3 text-right">% devolución</th></tr></thead><tbody id="tablaRetSucursalBody" class="divide-y divide-slate-100"></tbody><tfoot id="tablaRetSucursalFoot" class="text-sm font-bold text-slate-800 bg-slate-50 sticky bottom-0"></tfoot></table></div></div>
-                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar tabla" aria-label="Descargar tabla" data-table-download="tablaRetFoliosBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Folios con mayor monto devuelto</h3><p class="text-sm text-slate-500 mb-4">Los 15 folios con más dinero devuelto; útiles para revisar casos puntuales.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3 text-center w-12">#</th><th scope="col" class="py-3 px-3">Folio</th><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Fecha</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-center">Productos</th><th scope="col" class="py-3 px-3 text-right">Monto</th></tr></thead><tbody id="tablaRetFoliosBody" class="divide-y divide-slate-100"></tbody></table></div></div>
+                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetProdSucBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Producto más devuelto por sucursal</h3><p class="text-sm text-slate-500 mb-4">El producto con más piezas devueltas en cada sucursal.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Producto</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Monto</th><th scope="col" class="py-3 px-3 text-right">Peso en la sucursal</th></tr></thead><tbody id="tablaRetProdSucBody" class="divide-y divide-slate-100"></tbody></table></div></div>
+                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetSucursalBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Resumen por sucursal</h3><p class="text-sm text-slate-500 mb-4">Devolución frente a la venta de cada sucursal. En rojo, con ⚠: supera el 3% máximo permitido; en ámbar: está cerca del límite; en verde: dentro de lo permitido.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Supervisor</th><th scope="col" class="py-3 px-3 text-center">Folios</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Devuelto</th><th scope="col" class="py-3 px-3 text-right">Venta</th><th scope="col" class="py-3 px-3 text-right">% devolución</th></tr></thead><tbody id="tablaRetSucursalBody" class="divide-y divide-slate-100"></tbody><tfoot id="tablaRetSucursalFoot" class="text-sm font-bold text-slate-800 bg-slate-50 sticky bottom-0"></tfoot></table></div></div>
+                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetFoliosBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Folios con mayor monto devuelto</h3><p class="text-sm text-slate-500 mb-4">Los 15 folios con más dinero devuelto; útiles para revisar casos puntuales.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3 text-center w-12">#</th><th scope="col" class="py-3 px-3">Folio</th><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Fecha</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-center">Productos</th><th scope="col" class="py-3 px-3 text-right">Monto</th></tr></thead><tbody id="tablaRetFoliosBody" class="divide-y divide-slate-100"></tbody></table></div></div>
             </section>
         </div>
     </div>
@@ -3393,7 +3411,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
             <div class="chart-card-animate dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-6">
                 <h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Detalle de sucursales por día</h3>
                 <p class="text-sm text-slate-500 mb-4">Por cada sucursal con meta y cada día del periodo: % de cumplimiento, lo vendido y la meta del día. Desliza a los lados para ver todos los días.</p>
-                <button type="button" id="metaSucursalDiaDescarga" class="universal-download" title="Descargar datos (Excel)" aria-label="Descargar datos (Excel)"><span aria-hidden="true">↓</span></button>
+                <button type="button" id="metaSucursalDiaDescarga" class="universal-download" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica"><span aria-hidden="true">↓</span></button>
                 <div class="meta-sd-scroll">
                     <table id="tablaMetaSucursalDia" class="meta-sd-tabla text-sm text-slate-600">
                         <thead id="tablaMetaSucursalDiaHead"></thead>
@@ -3495,7 +3513,7 @@ let metaSelectedPaymentMethods = new Set();
 let metaAllPaymentMethods = [];
 let pendingModuleAfterLoad = 'analysis';
 let retData=[], retLoadedKey='', retError='', retVenta={dias:new Map(),fam:new Map()};
-let retSelBranches=new Set(), retSelSupervisors=new Set(), retSelFamilies=new Set(), retDesde='', retHasta='', retBusqueda='';
+let retSelBranches=new Set(), retSelSupervisors=new Set(), retSelFamilies=new Set(), retSelProducts=new Map(), retDesde='', retHasta='';
 
 const TIPO_VENTA = 'VENTA CAJA';
 const TIPO_CORTESIA = 'MERMA COMANDA';
@@ -4687,13 +4705,21 @@ function renderMetaSucursalDia(codigos){
   if(!ordenados.length||!dias.length){
     body.innerHTML=`<tr><td colspan="${dias.length+2}" class="py-4 px-3 text-center text-slate-400">Sin sucursales con meta en el periodo.</td></tr>`;foot.innerHTML='';metaSucursalDiaExport=[];return;
   }
-  /* Excel con la misma forma que la tabla: una fila por sucursal y, por cada columna (Acumulado y cada día),
-     tres celdas: % de cumplimiento, vendido y meta. Los textos ("--", "Sin venta aún", "sin meta") son los de la tabla. */
-  const xPct=p=>({v:Math.round(p*10)/1000,t:'n',z:'0.0%'}), xPesos=v=>({v:Math.round(v),t:'n',z:'"$"#,##0'});
-  const xCelda=(m,v,fut)=>fut?['--','Sin venta aún',m>0?xPesos(m):'sin meta']:!(m>0)?['--',xPesos(v),'sin meta']:[xPct(v/m*100),xPesos(v),xPesos(m)];
-  const etiquetaDiaTxt=f=>{const d=new Date(f+'T12:00:00');return `${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()]} ${f.slice(8)}/${f.slice(5,7)}`;};
-  const grupos=['Acumulado',...dias.map(etiquetaDiaTxt)];
-  const exp=[['Sucursal',...grupos.flatMap(g=>[g,'',''])],['',...grupos.flatMap(()=>['% Cumplimiento','Vendido','Meta'])]];
+  /* Excel con la misma forma que la tabla: una columna por día y tres filas por sucursal (% de cumplimiento, vendido
+     y meta), con el nombre combinado y centrado en las tres. Los valores van como número; "meta" es parte del formato. */
+  const XB={borde:'E3DCCB'}, XH={...XB,b:1,sz:10,color:'666B75',fill:'EFE8D9',h:'right',v:'center',wrap:1};
+  const xCelda=(m,v,fut,total,pie)=>{
+    const base={...XB,h:'right',v:'center',...(pie?{fill:'EFE8D9'}:total?{fill:'F8F3E8'}:{})}, gris='A3A6AD', pct=m>0?v/m*100:0;
+    const fila=(valor,est)=>typeof valor==='number'?{v:valor,t:'n',est:{...base,...est}}:{v:valor,t:'s',est:{...base,...est}};
+    return [
+      fut||!(m>0)?fila('--',{b:1,color:gris}):fila(Math.round(pct*10)/1000,{b:1,z:'0.0%',color:{ok:'2B7A58',warn:'A8680F',bad:'B3213A'}[semaforoClase(pct)]}),
+      fut?fila('Sin venta aún',{color:gris}):fila(Math.round(v),{b:1,z:'"$"#,##0',color:'1D2024'}),
+      m>0?fila(Math.round(m),{sz:9,z:'"meta $"#,##0',color:fut?gris:'666B75',abajo:1}):fila('sin meta',{sz:9,color:fut?gris:'666B75',abajo:1})
+    ];
+  };
+  const xBloque=(titulo,celdas,pie)=>[0,1,2].map(i=>[{v:i?'':titulo,t:'s',est:{...XB,b:1,h:'center',v:'center',wrap:1,abajo:i===2,color:'1D2024',...(pie?{fill:'EFE8D9'}:{})}},...celdas.map(c=>c[i])]);
+  const etiquetaDiaTxt=f=>{const d=new Date(f+'T12:00:00');return `${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()]}\n${f.slice(8)}/${f.slice(5,7)}`;};
+  const exp=[[{v:'Sucursal',t:'s',est:{...XH,h:'center',abajo:1}},...['Acumulado',...dias.map(etiquetaDiaTxt)].map(t=>({v:t,t:'s',est:{...XH,abajo:1}}))]];
   const totDiaM=dias.map(()=>0), totDiaV=dias.map(()=>0);
   let totM=0,totV=0;
   body.innerHTML=ordenados.map(cod=>{
@@ -4703,18 +4729,20 @@ function renderMetaSucursalDia(codigos){
       const m=(mMap&&mMap.get(f))||0, fut=futuro(f), v=fut?0:((vMap&&vMap.get(f))||0);
       totDiaM[i]+=m; totDiaV[i]+=v;
       if(!fut){sM+=m;sV+=v;}
-      filaX.push(...xCelda(m,v,fut));
+      filaX.push(xCelda(m,v,fut));
       return celda(m,v,fut);
     }).join('');
     totM+=sM; totV+=sV;
-    exp.push([nombre(cod),...xCelda(sM,sV,false),...filaX]);
+    exp.push(...xBloque(nombre(cod),[xCelda(sM,sV,false,true),...filaX]));
     return `<tr><th scope="row" class="meta-sd-fija">${escapeHtml(nombre(cod))}</th>${celda(sM,sV,false,'meta-sd-total')}${tds}</tr>`;
   }).join('');
   foot.innerHTML=`<tr><th scope="row" class="meta-sd-fija">TOTAL</th>${celda(totM,totV,false,'meta-sd-total')}${dias.map((f,i)=>celda(totDiaM[i],totDiaV[i],futuro(f))).join('')}</tr>`;
-  exp.push(['TOTAL',...xCelda(totM,totV,false),...dias.flatMap((f,i)=>xCelda(totDiaM[i],totDiaV[i],futuro(f)))]);
+  exp.push(...xBloque('TOTAL',[xCelda(totM,totV,false,true,true),...dias.map((f,i)=>xCelda(totDiaM[i],totDiaV[i],futuro(f),false,true))],true));
   exp.opciones={
-    merges:[{s:{r:0,c:0},e:{r:1,c:0}},...grupos.map((_,g)=>({s:{r:0,c:1+g*3},e:{r:0,c:3+g*3}}))],
-    cols:[{wch:26},...grupos.flatMap(()=>[{wch:15},{wch:13},{wch:13}])]
+    merges:Array.from({length:ordenados.length+1},(_,i)=>({s:{r:1+i*3,c:0},e:{r:3+i*3,c:0}})),
+    cols:[{wch:28},{wch:15},...dias.map(()=>({wch:14}))],
+    rows:[{hpt:30}],
+    congelar:{filas:1,columnas:1}
   };
   metaSucursalDiaExport=exp;
 }
@@ -5188,7 +5216,7 @@ function calcularResumenAsync(){
 const diaSemanaCache=new Map();
 function diaSemanaDeFecha(f){let n=diaSemanaCache.get(f);if(n===undefined){n=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][new Date(f+'T12:00:00').getDay()];diaSemanaCache.set(f,n);}return n;}
 function sortObj(o){return Object.entries(o).sort((a,b)=>b[1]-a[1]);}
-function renderTopProductos(){const lim=Math.min(topProductosLimit,Math.max(rankingProductos.length,rankingUnidadesProductos.length));const p=rankingProductos.slice(0,lim),u=rankingUnidadesProductos.slice(0,lim);createChart('chartProductos','pie',p.map(x=>x[0].substring(0,24)),p.map(x=>x[1]),'Ingresos ($)');renderTablaUnidadesProductos(u);$('tituloUnidadesProductos').textContent=`Top ${lim} - Unidades Vendidas por Producto`;$('tituloTopProductos').textContent=`Top ${lim} - Productos con Mayor Ingreso`; }
+function renderTopProductos(){const lim=Math.min(topProductosLimit,Math.max(rankingProductos.length,rankingUnidadesProductos.length));const p=rankingProductos.slice(0,lim),u=rankingUnidadesProductos.slice(0,lim);createChart('chartProductos','pie',p.map(x=>x[0].substring(0,24)),p.map(x=>x[1]),'Ingresos ($)',{nombres:p.map(x=>x[0])});renderTablaUnidadesProductos(u);$('tituloUnidadesProductos').textContent=`Top ${lim} - Unidades Vendidas por Producto`;$('tituloTopProductos').textContent=`Top ${lim} - Productos con Mayor Ingreso`; }
 function renderTablaUnidadesProductos(items){const b=$('tablaUnidadesProductosBody');if(!b)return;b.innerHTML=items.map(([p,u,ing],i)=>`<tr><td class="py-3 px-3 text-center font-semibold text-slate-400">${i+1}</td><td class="py-3 px-3 font-medium text-slate-700">${escapeHtml(p)}</td><td class="py-3 px-3 text-right font-bold text-amber-600">${num(u).toLocaleString('es-MX',{maximumFractionDigits:2})}</td><td class="py-3 px-3 text-right font-bold text-indigo-600">${money(ing)}</td></tr>`).join('');}
 function renderTablaCallCenter(rows,porSucursal){
   const b=$('tablaCallCenterBody'),f=$('tablaCallCenterFoot');if(!b)return;
@@ -5232,7 +5260,7 @@ function renderMermaSucursales(merma){
   if(f)f.innerHTML=`<tr><td class="py-3 px-3">TOTAL</td><td class="py-3 px-3 text-right">${money(tv)}</td><td class="py-3 px-3 text-right">${tvt>0?money(tvt):'--'}</td><td class="py-3 px-3 text-right">${tvt>0?(tv/tvt*100).toFixed(2)+'%':'--'}</td></tr>`;
   createChart('chartMermaSucursal','bar',rows.map(x=>x.suc.replace(/^\S+\s/,'')),rows.map(x=>+x.val.toFixed(2)),'Cortesías ($)');
 }
-function renderMermaSection(merma){const sorted=merma.productos;const b=$('tablaMermaProductosBody'),f=$('tablaMermaProductosFoot');if(b)b.innerHTML=sorted.map(([p,u,ing],i)=>`<tr><td class="py-3 px-3 text-center font-semibold text-slate-400">${i+1}</td><td class="py-3 px-3 font-medium text-slate-700">${escapeHtml(p)}</td><td class="py-3 px-3 text-right font-bold text-amber-600">${u.toLocaleString('es-MX',{maximumFractionDigits:2})}</td><td class="py-3 px-3 text-right font-bold text-indigo-600">${money(ing)}</td></tr>`).join('')||'<tr><td colspan="4" class="text-center py-4 text-slate-400">Sin registros</td></tr>';const total=sorted.reduce((s,x)=>s+x[2],0),units=sorted.reduce((s,x)=>s+x[1],0);if(f)f.innerHTML=`<tr><td class="py-3 px-3">TOTAL</td><td></td><td class="py-3 px-3 text-right">${units.toLocaleString('es-MX',{maximumFractionDigits:2})}</td><td class="py-3 px-3 text-right">${money(total)}</td></tr>`;const vals=merma.importes;createChart('chartMermaProductos','pie',vals.map(x=>x[0].substring(0,24)),vals.map(x=>x[1]),'Valor ($)');}
+function renderMermaSection(merma){const sorted=merma.productos;const b=$('tablaMermaProductosBody'),f=$('tablaMermaProductosFoot');if(b)b.innerHTML=sorted.map(([p,u,ing],i)=>`<tr><td class="py-3 px-3 text-center font-semibold text-slate-400">${i+1}</td><td class="py-3 px-3 font-medium text-slate-700">${escapeHtml(p)}</td><td class="py-3 px-3 text-right font-bold text-amber-600">${u.toLocaleString('es-MX',{maximumFractionDigits:2})}</td><td class="py-3 px-3 text-right font-bold text-indigo-600">${money(ing)}</td></tr>`).join('')||'<tr><td colspan="4" class="text-center py-4 text-slate-400">Sin registros</td></tr>';const total=sorted.reduce((s,x)=>s+x[2],0),units=sorted.reduce((s,x)=>s+x[1],0);if(f)f.innerHTML=`<tr><td class="py-3 px-3">TOTAL</td><td></td><td class="py-3 px-3 text-right">${units.toLocaleString('es-MX',{maximumFractionDigits:2})}</td><td class="py-3 px-3 text-right">${money(total)}</td></tr>`;const vals=merma.importes;createChart('chartMermaProductos','pie',vals.map(x=>x[0].substring(0,24)),vals.map(x=>x[1]),'Valor ($)',{nombres:vals.map(x=>x[0])});}
 
 /* ===== Orden de gráficas de barras (A–Z / mayor) ===== */
 const chartSortState={}, chartRawArgs={};
@@ -5409,7 +5437,7 @@ function setupSidebar(){
   $('metaSucTodas')?.addEventListener('click',metaSeleccionarTodo);
   $('metaSucLimpiar')?.addEventListener('click',metaLimpiarFiltros);
   $('metaDetalleSelect')?.addEventListener('change',renderMetaDetalleDiario);
-  $('metaSucursalDiaDescarga')?.addEventListener('click',()=>{if(metaSucursalDiaExport.length>1)downloadExcel(metaSucursalDiaExport,`detalle-sucursales-por-dia-${slugifyFilename(`${loadedMonth} ${loadedYear}`)}.xlsx`,'Sucursales por día',metaSucursalDiaExport.opciones);});
+  $('metaSucursalDiaDescarga')?.addEventListener('click',descargarSucursalesPorDia);
   $('metaFetchBtn')?.addEventListener('click',()=>{
     const y=$('metaYearSelector')?.value, m=$('metaMonthSelector')?.value;
     if(y)$('yearSelector').value=y; if(m&&selectMes)selectMes.value=m;
@@ -5616,6 +5644,42 @@ function retActualizarBotones(){
   document.querySelectorAll('#retBranchButtons button').forEach(b=>{b.className=retSelBranches.has(b.dataset.k)?RET_ON:RET_OFF;});
   document.querySelectorAll('#retSupervisorButtons button').forEach(b=>{b.className=retSelSupervisors.has(b.dataset.k)?RET_SUP_ON:RET_OFF;});
   document.querySelectorAll('#retFamilyButtons button').forEach(b=>{b.className=retSelFamilies.has(b.dataset.k)?RET_ON:RET_OFF;});
+  const st=$('retFamilyFilterStatus'), n=document.querySelectorAll('#retFamilyButtons button').length;
+  if(st&&n)st.textContent=retSelFamilies.size?`${retSelFamilies.size} de ${n} familias seleccionadas`:`Sin selección específica · todas las familias (${n})`;
+}
+/* Buscador de productos: igual que en Análisis de venta, se escribe, se elige de la lista y queda como etiqueta.
+   Busca por palabras en cualquier orden y sin importar acentos ("gelatina fresa" encuentra "GELATINA DE FRESA"). */
+function retLimpiarBusqueda(){if($('retProductSearch'))$('retProductSearch').value='';$('retProductSuggestions')?.classList.add('hidden');}
+function retProductosCoinciden(){
+  const palabras=claveTexto($('retProductSearch').value).split(/\s+/).filter(Boolean), m=new Map();
+  if(palabras.length)retData.forEach(r=>{
+    if(m.has(r.clave)||retSelProducts.has(r.clave)||!palabras.every(p=>r.clave.includes(p)))return;
+    if(retSelFamilies.size&&!retSelFamilies.has(retVenta.fam.get(r.clave)||'Sin familia'))return;
+    m.set(r.clave,r.desc);
+  });
+  return [...m].sort((a,b)=>a[1].localeCompare(b[1],'es'));
+}
+function retSugerirProductos(){
+  const caja=$('retProductSuggestions'), texto=$('retProductSearch').value.trim(); if(!caja)return;
+  caja.innerHTML=''; caja.classList.toggle('hidden',!texto); if(!texto)return;
+  const res=retProductosCoinciden();
+  if(!res.length){caja.innerHTML='<div class="p-3 text-sm text-slate-400">No se encontraron productos con devoluciones.</div>';return;}
+  const opcion=(t,lista,extra)=>{const b=document.createElement('button');b.type='button';b.className='w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-indigo-50 border-b border-slate-100 last:border-b-0'+(extra||'');b.textContent=t;b.onclick=()=>retElegirProductos(lista);caja.appendChild(b);};
+  if(res.length>1)opcion(`Elegir los ${res.length} que coinciden con «${texto}»`,res,' font-semibold');
+  res.slice(0,30).forEach(p=>opcion(p[1],[p]));
+}
+function retElegirProductos(lista){lista.forEach(([k,desc])=>retSelProducts.set(k,desc));retLimpiarBusqueda();retActualizarProductos();renderDevoluciones();}
+function retQuitarProductos(){const habia=retSelProducts.size>0;retSelProducts.clear();retLimpiarBusqueda();retActualizarProductos();if(habia)renderDevoluciones();}
+function retActualizarProductos(){
+  const caja=$('retSelectedProductChips'), st=$('retProductFilterStatus'), n=retSelProducts.size; if(!caja)return;
+  caja.innerHTML='';
+  retSelProducts.forEach((desc,k)=>{
+    const s=document.createElement('span');s.className='inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs sm:text-sm';
+    s.innerHTML=`<span>${escapeHtml(desc)}</span><button type="button" class="font-bold text-indigo-500" aria-label="Quitar ${escapeHtml(desc)}">×</button>`;
+    s.querySelector('button').onclick=()=>{retSelProducts.delete(k);retActualizarProductos();renderDevoluciones();};
+    caja.appendChild(s);
+  });
+  if(st)st.textContent=n?`${n} producto${n===1?'':'s'} seleccionado${n===1?'':'s'}.`:'Sin productos específicos seleccionados.';
 }
 function retEstadoFechas(){const el=$('retDateFilterStatus');if(el)el.textContent=retData.length?`Periodo: ${formatearFecha(retDesde)} al ${formatearFecha(retHasta)}.`:'Carga los datos para habilitar el rango.';}
 function retConfigurarFechas(){
@@ -5640,7 +5704,7 @@ function cargarFiltrosDevoluciones(){
       const ok=retSelSupervisors.size?new Set(sucursalesCatalogo.filter(x=>retSelSupervisors.has(x.supervisor)).map(x=>x.nom)):new Set(uni);
       const incluirExp=uni.some(n=>retEsExpendio(n)&&retSelBranches.has(n));
       retSelBranches=new Set(uni.filter(n=>ok.has(n)&&(incluirExp||!retEsExpendio(n))));retActualizarBotones();renderDevoluciones();};sb.appendChild(b);});}
-  retSelFamilies=new Set(); retBusqueda=''; if($('retProductSearch'))$('retProductSearch').value='';
+  retSelFamilies=new Set(); retSelProducts=new Map(); retLimpiarBusqueda(); retActualizarProductos();
   const fams=[...new Set(retData.map(r=>retVenta.fam.get(r.clave)||'Sin familia'))].sort((a,b)=>a.localeCompare(b,'es'));
   const fb=$('retFamilyButtons'); if(fb){fb.innerHTML='';fams.forEach(f=>{const b=document.createElement('button');b.type='button';b.dataset.k=f;b.textContent=f;
     b.onclick=()=>{retSelFamilies.has(f)?retSelFamilies.delete(f):retSelFamilies.add(f);retActualizarBotones();renderDevoluciones();};fb.appendChild(b);});}
@@ -5652,13 +5716,12 @@ function retResetFiltros(){
   renderDevoluciones();
 }
 function retFiltradas(){
-  const q=claveTexto(retBusqueda);
   return retData.filter(r=>{
     if(!retSelBranches.has(r.nom))return false;
     if(retDesde&&r.fecha<retDesde)return false; if(retHasta&&r.fecha>retHasta)return false;
     r.fam=retVenta.fam.get(r.clave)||'Sin familia';
     if(retSelFamilies.size&&!retSelFamilies.has(r.fam))return false;
-    return !q||r.clave.includes(q);
+    return !retSelProducts.size||retSelProducts.has(r.clave);
   });
 }
 function renderDevoluciones(){
@@ -5672,7 +5735,7 @@ function renderDevoluciones(){
     return;
   }
   vacio.classList.add('dashboard-shell-hidden'); cont.classList.remove('dashboard-shell-hidden');
-  const rows=retFiltradas(), q=claveTexto(retBusqueda), hayProd=retSelFamilies.size>0||!!q;
+  const rows=retFiltradas(), hayProd=retSelFamilies.size>0||retSelProducts.size>0;
   const sucs=new Map(),prods=new Map(),dias=new Map(),fams=new Map(),folios=new Map(),prodSuc=new Map(),sem=[0,0,0,0,0,0,0];
   let total=0,piezas=0;
   rows.forEach(r=>{
@@ -5692,7 +5755,11 @@ function renderDevoluciones(){
   mainData.forEach(d=>{
     if(!retSelBranches.has(d.sucursalNom)||!enRango(retFechaN(d.fecha)))return;
     const k=retClave(d.descripcion); udsProd.set(k,(udsProd.get(k)||0)+d.cantidad);
-    if(hayProd&&(!retSelFamilies.size||retSelFamilies.has(d.familia))&&(!q||k.includes(q)))ventaSuc.set(d.sucursalNom,(ventaSuc.get(d.sucursalNom)||0)+d.importeNeto);
+    if(hayProd&&(!retSelFamilies.size||retSelFamilies.has(d.familia))&&(!retSelProducts.size||retSelProducts.has(k))){
+      /* Misma base que sin filtro: lo cobrado del ticket, repartido entre sus renglones según su importe neto. */
+      const neto=netoPorTicketMain.get(d.folio)||0, parte=neto!==0?d.importeNeto/neto:1/Math.max(1,(mainRowsByTicket.get(d.folio)||[]).length);
+      ventaSuc.set(d.sucursalNom,(ventaSuc.get(d.sucursalNom)||0)+getTicketInfo(d.folio).total*parte);
+    }
   });
   const ventaTot=[...ventaSuc.values()].reduce((a,b)=>a+b,0), pctGlobal=retPct(total,ventaTot);
   const sA=[...sucs.values()].sort((a,b)=>b.monto-a.monto), dA=[...dias.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
@@ -5711,7 +5778,7 @@ function renderDevoluciones(){
   const excede=sP.filter(x=>+x.p.toFixed(2)>RET_LIMITE_PCT), alerta=$('retAlertaPct');
   if(alerta){
     alerta.className='ret-alert '+(excede.length?'bad':'ok');
-    alerta.innerHTML=excede.length?`<span aria-hidden="true">⚠</span><span>${excede.length} sucursal${excede.length===1?'':'es'} ${excede.length===1?'supera':'superan'} el máximo de ${RET_LIMITE_PCT}%: ${excede.map(x=>escapeHtml(x.l)+' ('+x.p.toFixed(2)+'%)').join(', ')}</span>`:`<span aria-hidden="true">✓</span><span>Todas las sucursales están dentro del máximo permitido de ${RET_LIMITE_PCT}%.</span>`;
+    alerta.innerHTML=!sA.length?'<span>No hay devoluciones con los filtros elegidos.</span>':excede.length?`<span aria-hidden="true">⚠</span><span>${excede.length} sucursal${excede.length===1?'':'es'} ${excede.length===1?'supera':'superan'} el máximo de ${RET_LIMITE_PCT}%: ${excede.map(x=>escapeHtml(x.l)+' ('+x.p.toFixed(2)+'%)').join(', ')}</span>`:`<span aria-hidden="true">✓</span><span>Todas las sucursales están dentro del máximo permitido de ${RET_LIMITE_PCT}%.</span>`;
   }
   createChart('chartRetDias','line',dA.map(x=>formatearFecha(x[0])),dA.map(x=>+x[1].toFixed(2)),'Devuelto ($)');
   {
@@ -5767,7 +5834,11 @@ function initDevoluciones(){
   $('retSucTodas')?.addEventListener('click',()=>{retSelBranches=new Set(retUniverso());retSelSupervisors=new Set(sucursalesCatalogo.map(x=>x.supervisor).filter(x=>x&&x!=='NA'));retActualizarBotones();renderDevoluciones();});
   $('retSucLimpiar')?.addEventListener('click',()=>{retSelBranches=new Set();retSelSupervisors=new Set();retActualizarBotones();renderDevoluciones();});
   $('retFamTodas')?.addEventListener('click',()=>{retSelFamilies=new Set();retActualizarBotones();renderDevoluciones();});
-  let t; $('retProductSearch')?.addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{retBusqueda=e.target.value.trim();renderDevoluciones();},200);});
+  $('retFamLimpiar')?.addEventListener('click',()=>{retSelFamilies=new Set();retActualizarBotones();renderDevoluciones();});
+  $('retProductSearch')?.addEventListener('input',retSugerirProductos); $('retProductSearch')?.addEventListener('focus',retSugerirProductos);
+  $('retProductSearch')?.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const r=retProductosCoinciden();if(r.length===1)retElegirProductos(r);});
+  $('retClearProductSearch')?.addEventListener('click',retLimpiarBusqueda); $('retClearSelectedProducts')?.addEventListener('click',retQuitarProductos);
+  document.addEventListener('click',e=>{if(!e.target.closest('#retProductSearch')&&!e.target.closest('#retProductSuggestions'))$('retProductSuggestions')?.classList.add('hidden');});
   const fechas=()=>{const a=normalizarFecha($('retFechaInicio').value),b=normalizarFecha($('retFechaFin').value);if(!a||!b)return;if(a>b)return alert('La fecha Desde no puede ser posterior a Hasta.');retDesde=a;retHasta=b;retEstadoFechas();renderDevoluciones();};
   $('retFechaInicio')?.addEventListener('change',fechas); $('retFechaFin')?.addEventListener('change',fechas);
   $('retBtnTodoElMes')?.addEventListener('click',()=>{retConfigurarFechas();renderDevoluciones();});
@@ -5884,7 +5955,7 @@ function setupListeners(){
   ticketsExcluirPromedioInput?.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});$('btnAplicarExclusionPromedio')?.addEventListener('click',applyExclusion);$('btnLimpiarExclusionPromedio')?.addEventListener('click',limpiarExclusion);
   $('retSemanaModo')?.addEventListener('change',e=>{modoRetSemana=e.target.value;renderRetSemana();});$('vendedorCCToggle')?.addEventListener('click',()=>{vendedoresExcluirCC=!vendedoresExcluirCC;renderVendedoresDesdeData();});$('topClientesSelector')?.addEventListener('change',e=>{topClientesLimit=Number(e.target.value)||15;renderTopClientes();});$('topProductosSelector')?.addEventListener('change',e=>{topProductosLimit=Number(e.target.value)||10;renderTopProductos()});$('evolucionMetricaModo')?.addEventListener('change',e=>{metricaEvolucion=e.target.value==='unidades'?'unidades':'ingreso';renderGraficaEvolucionTemporal()});$('diaSemanaModo')?.addEventListener('change',e=>{modoDiaSemana=e.target.value==='promedio'?'promedio':'total';renderGraficaDiasSemana()});$('horaModo')?.addEventListener('change',e=>{modoHora=e.target.value==='promedio'?'promedio':'total';renderGraficaHoras()});
   document.addEventListener('click',e=>{if(!e.target.closest('#productSearch')&&!e.target.closest('#productSuggestions'))productSuggestions?.classList.add('hidden')});
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-table-download]');if(b)downloadTable(b.dataset.tableDownload);const l=e.target.closest('[data-list-download]');if(l)downloadList(l.dataset.listDownload);});
+  document.addEventListener('click',e=>{const card=e.target.closest('[data-table-download],[data-list-download]')?.closest('.dashboard-card');if(card)nfDescargarTarjeta(card);});
   // Barra de progreso de scroll: la anima CSS (animation-timeline). Este script sólo actúa donde no hay soporte.
   const barra=$('scrollProgress');
   if(barra&&!CSS.supports('animation-timeline','scroll()')&&!nfMovimientoReducido()){const pintar=()=>{const h=document.documentElement.scrollHeight-window.innerHeight;
@@ -5898,28 +5969,271 @@ function setupListeners(){
   nfCuentaPintar();
   ensureUniversalDownloadButtons();
 }
-function downloadList(id){const ul=$(id);if(!ul)return;const rows=[['Nombre','Ingresos'],...[...ul.children].map(li=>{const s=li.querySelectorAll('span');return[s[0]?.innerText||'',s[1]?.innerText||'']})];downloadExcel(rows,`${id}.xlsx`);}
-function downloadTable(id){
-  const body=$(id); const table=body?body.closest('table'):null;
-  if(!table){console.error('No se encontró la tabla para descargar:',id);return;}
-  const card=table.closest('.dashboard-card');
-  const nombre=slugifyFilename(card?.querySelector('h3')?.textContent||id);
-  const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>c.innerText.replace(/\s+/g,' ').trim())).filter(r=>r.some(x=>x!==''));
-  if(!rows.length)return;
-  downloadExcel(rows,`${nombre}.xlsx`,nombre);
-}
-function downloadExcel(rows,name,sheetName,opciones){
+/* ===== Descargas de Excel con formato y gráficas nativas =====
+   La versión libre de SheetJS no escribe formato ni gráficas: genera el libro con los datos y aquí se le agregan los XML
+   de estilos, dibujos y gráficas. Las gráficas son de Excel (editables) y leen las celdas de la hoja.
+   Hoja: {nombre, filas, merges, cols, rows, congelar:{filas,columnas}, graficas}.
+   Celda: valor simple o {v, t, f, est}; est: {b:negrita, sz, color, fill, borde, abajo, h, v, wrap, z:formato de número}. */
+const NF_XL={borde:'E3DCCB',cabeza:'EFE8D9',tinta:'1D2024',gris:'666B75',ok:'2B7A58',warn:'A8680F',bad:'B3213A',azul:'2F6FED',oro:'F08C2E'};
+const NF_XL_CABEZA={borde:NF_XL.borde,b:1,sz:10,color:NF_XL.gris,fill:NF_XL.cabeza,v:'center',wrap:1,abajo:1};
+function downloadExcel(name,hojas){
   try{
-    const ws=XLSX.utils.aoa_to_sheet(rows);
-    if(opciones?.merges)ws['!merges']=opciones.merges;
-    if(opciones?.cols)ws['!cols']=opciones.cols;
-    const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,ws,(sheetName||'Datos').substring(0,31));
-    XLSX.writeFile(wb,name);
+    const wb=XLSX.utils.book_new(), usados=new Set();
+    hojas.forEach(h=>{
+      let n=String(h.nombre||'Datos').replace(/[\\/?*[\]:]/g,' ').replace(/\s+/g,' ').replace(/^'+|'+$/g,'').trim()||'Datos';
+      if(n.length>31)n=n.slice(0,32).replace(/\s+\S*$/,'').slice(0,31).replace(/(\s+(de|del|la|el|por|vs\.?|con|sobre|y|en|-))+$/i,'');
+      if(usados.has(n))n=n.slice(0,28)+' '+(usados.size+1); usados.add(n); h.nombre=n;
+      const ws=XLSX.utils.aoa_to_sheet(h.filas);
+      if(h.merges?.length)ws['!merges']=h.merges; if(h.cols)ws['!cols']=h.cols; if(h.rows)ws['!rows']=h.rows;
+      XLSX.utils.book_append_sheet(wb,ws,n);
+    });
+    const url=URL.createObjectURL(new Blob([nfExcelConFormato(wb,hojas)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
   }catch(err){
     console.error('Error exportando a Excel:',err);
     alert('No se pudo generar el archivo de Excel. '+(window.XLSX?'':'La librería de exportación no cargó; revisa tu conexión y recarga la página.'));
   }
+}
+function nfExcelConFormato(wb,hojas){
+  const zip=XLSX.CFB.read(new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})),{type:'array'}), cod=new TextEncoder();
+  const editar=(ruta,fn)=>{const f=XLSX.CFB.find(zip,ruta);f.content=cod.encode(fn(new TextDecoder().decode(new Uint8Array(f.content))));f.size=f.content.length;};
+  const XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const agregar=(ruta,x)=>XLSX.CFB.utils.cfb_add(zip,ruta,cod.encode(XML+x));
+  const relaciones=l=>`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([tipo,destino],i)=>`<Relationship Id="rId${i+1}" Type="${REL}/${tipo}" Target="${destino}"/>`).join('')}</Relationships>`;
+  const lista=ini=>{const l=[...ini];return {l,id:x=>{let i=l.indexOf(x);if(i<0)i=l.push(x)-1;return i;}};};
+  const fuente=e=>`<font>${e.b?'<b/>':''}<sz val="${e.sz||11}"/><color rgb="FF${e.color||'000000'}"/><name val="Calibri"/><family val="2"/></font>`;
+  const fuentes=lista([fuente({})]), fondos=lista(['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>']);
+  const bordes=lista(['<border><left/><right/><top/><bottom/><diagonal/></border>']), formatos=lista([]);
+  const xfs=lista(['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']), porEstilo=new Map(), partes=[];
+  const idEstilo=e=>{
+    const k=JSON.stringify(e); let id=porEstilo.get(k); if(id!==undefined)return id;
+    const col=e.borde?`<color rgb="FF${e.borde}"/>`:'', lado=(n,si)=>si&&col?`<${n} style="thin">${col}</${n}>`:`<${n}/>`;
+    const fo=fuentes.id(fuente(e)), fi=e.fill?fondos.id(`<fill><patternFill patternType="solid"><fgColor rgb="FF${e.fill}"/><bgColor indexed="64"/></patternFill></fill>`):0;
+    const bo=bordes.id(`<border>${lado('left',1)}${lado('right',1)}<top/>${lado('bottom',e.abajo)}<diagonal/></border>`), nf=e.z?164+formatos.id(e.z):0;
+    id=xfs.id(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${e.h||'general'}" vertical="${e.v||'bottom'}"${e.wrap?' wrapText="1"':''}/></xf>`);
+    porEstilo.set(k,id); return id;
+  };
+  let nGrafica=0;
+  hojas.forEach((h,i)=>{
+    const graficas=h.graficas||[];
+    editar(`/xl/worksheets/sheet${i+1}.xml`,x=>{
+      x=x.replace(/<c r="([A-Z]+\d+)"(?: s="\d+")?/g,(t,ref)=>{const p=XLSX.utils.decode_cell(ref),e=h.filas[p.r]?.[p.c]?.est;return `<c r="${ref}"${e?` s="${idEstilo(e)}"`:''}`;});
+      const c=h.congelar||{filas:0,columnas:0}, panel=c.filas&&c.columnas?'bottomRight':c.filas?'bottomLeft':'topRight';
+      const fijo=c.filas||c.columnas?`<pane${c.columnas?` xSplit="${c.columnas}"`:''}${c.filas?` ySplit="${c.filas}"`:''} topLeftCell="${XLSX.utils.encode_cell({r:c.filas||0,c:c.columnas||0})}" activePane="${panel}" state="frozen"/><selection pane="${panel}"/>`:'';
+      x=x.replace(/<sheetViews>.*?<\/sheetViews>/,`<sheetViews><sheetView showGridLines="0"${i?'':' tabSelected="1"'} workbookViewId="0">${fijo}</sheetView></sheetViews>`);
+      return graficas.length?x.replace('</worksheet>','<drawing r:id="rId1"/></worksheet>'):x;
+    });
+    if(!graficas.length)return;
+    const rels=[], anclas=graficas.map((g,j)=>{
+      const n=++nGrafica; rels.push(['chart',`../charts/chart${n}.xml`]);
+      agregar(`/xl/charts/chart${n}.xml`,nfGraficaXml(h,g)); partes.push([`/xl/charts/chart${n}.xml`,'drawingml.chart']);
+      return `<xdr:oneCellAnchor><xdr:from><xdr:col>${g.pos.col}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${g.pos.fila}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="${Math.round(g.pos.ancho*9525)}" cy="${Math.round(g.pos.alto*9525)}"/><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${j+2}" name="Gráfica ${j+1}" descr="${escapeHtml(g.titulo)}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="${REL}" r:id="rId${j+1}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:oneCellAnchor>`;
+    });
+    agregar(`/xl/drawings/drawing${i+1}.xml`,`<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">${anclas.join('')}</xdr:wsDr>`);
+    partes.push([`/xl/drawings/drawing${i+1}.xml`,'drawing']);
+    agregar(`/xl/drawings/_rels/drawing${i+1}.xml.rels`,relaciones(rels));
+    agregar(`/xl/worksheets/_rels/sheet${i+1}.xml.rels`,relaciones([['drawing',`../drawings/drawing${i+1}.xml`]]));
+  });
+  editar('/[Content_Types].xml',x=>x.replace('</Types>',partes.map(([p,t])=>`<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.${t}+xml"/>`).join('')+'</Types>'));
+  const grupo=(n,l)=>`<${n} count="${l.length}">${l.join('')}</${n}>`;
+  editar('/xl/styles.xml',()=>`${XML}<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${formatos.l.length?grupo('numFmts',formatos.l.map((z,i)=>`<numFmt numFmtId="${164+i}" formatCode="${escapeHtml(z)}"/>`)):''}${grupo('fonts',fuentes.l)}${grupo('fills',fondos.l)}${grupo('borders',bordes.l)}<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>${grupo('cellXfs',xfs.l)}<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+  return new Uint8Array(XLSX.CFB.write(zip,{type:'array',fileType:'zip',compression:true}));
+}
+/* XML de una gráfica. g: {tipo:'bar'|'line'|'pie'|'doughnut', titulo, cat:{col,fin}, series:[{col,fin,color,colores,limite}], z, horizontal, apilada}.
+   Los datos van de la fila 2 a `fin`; el nombre de cada serie es su encabezado. El orden de las etiquetas lo fija el estándar. */
+function nfGraficaXml(h,g){
+  const valor=(r,c)=>{const x=h.filas[r]?.[c];return x&&typeof x==='object'?x.v:x;}, col=XLSX.utils.encode_col;
+  const ref=(c,a,b)=>escapeHtml(`'${h.nombre.replace(/'/g,"''")}'!$${col(c)}$${a}`+(b?`:$${col(c)}$${b}`:''));
+  const relleno=c=>`<a:solidFill><a:srgbClr val="${c}"/></a:solidFill>`;
+  const texto=(sz,color,b)=>`<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="${sz}" b="${b?1:0}">${relleno(color)}</a:defRPr></a:pPr><a:endParaRPr lang="es-MX"/></a:p></c:txPr>`;
+  const pastel=g.tipo==='pie'||g.tipo==='doughnut', n=g.cat.fin-1, zCorto=g.z.replace('.00',g.z.includes('%')?'.0':'');
+  const puntos=(c,fin,num)=>{let s='';for(let r=1;r<fin;r++){const v=valor(r,c);if(v!==undefined&&v!==''&&v!==null&&(!num||typeof v==='number'))s+=`<c:pt idx="${r-1}"><c:v>${escapeHtml(v)}</c:v></c:pt>`;}return `<c:ptCount val="${fin-1}"/>${s}`;};
+  const catNum=typeof valor(1,g.cat.col)==='number', zCat=h.filas[1][g.cat.col]?.est?.z||'General';
+  const cat=catNum?`<c:cat><c:numRef><c:f>${ref(g.cat.col,2,g.cat.fin)}</c:f><c:numCache><c:formatCode>${escapeHtml(zCat)}</c:formatCode>${puntos(g.cat.col,g.cat.fin,true)}</c:numCache></c:numRef></c:cat>`
+    :`<c:cat><c:strRef><c:f>${ref(g.cat.col,2,g.cat.fin)}</c:f><c:strCache>${puntos(g.cat.col,g.cat.fin)}</c:strCache></c:strRef></c:cat>`;
+  const mostrar=(val,pct)=>`<c:showLegendKey val="0"/><c:showVal val="${val}"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="${pct}"/><c:showBubbleSize val="0"/>`;
+  const serie=(s,i,linea)=>{
+    const trazo=`<a:ln w="${s.limite?19050:28575}" cap="rnd">${relleno(s.color)}${s.punteada||s.limite?'<a:prstDash val="dash"/>':''}<a:round/></a:ln>`;
+    const forma=pastel?'':linea?`<c:spPr>${trazo}</c:spPr>`:`<c:spPr>${relleno(s.color)}</c:spPr>`;
+    const marca=!linea?'':s.limite||s.punteada?'<c:marker><c:symbol val="none"/></c:marker>':`<c:marker><c:symbol val="circle"/><c:size val="5"/><c:spPr>${relleno(s.color)}<a:ln w="9525">${relleno('FFFFFF')}</a:ln></c:spPr></c:marker>`;
+    const dPt=(s.colores||[]).map((c,k)=>`<c:dPt><c:idx val="${k}"/>${pastel?'':'<c:invertIfNegative val="0"/>'}<c:bubble3D val="0"/><c:spPr>${relleno(c)}${pastel?`<a:ln w="12700">${relleno('FFFFFF')}</a:ln>`:''}</c:spPr></c:dPt>`).join('');
+    let etiquetas='';
+    if(pastel){
+      // Las rebanadas de menos de 3 % van sin etiqueta: se encimarían. Su % está en la tabla.
+      let total=0; for(let r=1;r<s.fin;r++)total+=Number(valor(r,s.col))||0;
+      let chicas=''; for(let r=1;r<s.fin;r++)if(!(total>0)||(Number(valor(r,s.col))||0)/total<.03)chicas+=`<c:dLbl><c:idx val="${r-1}"/><c:delete val="1"/></c:dLbl>`;
+      etiquetas=`<c:dLbls>${chicas}<c:numFmt formatCode="0.0%" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>${texto(900,g.tipo==='pie'?NF_XL.tinta:'FFFFFF',1)}${g.tipo==='pie'?'<c:dLblPos val="outEnd"/>':''}${mostrar(0,1)}<c:showLeaderLines val="0"/></c:dLbls>`;
+    }else if(!linea&&g.series.filter(x=>!x.limite).length===1&&(g.horizontal||n<=12)){
+      etiquetas=`<c:dLbls><c:numFmt formatCode="${escapeHtml(zCorto)}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>${texto(900,NF_XL.tinta,1)}<c:dLblPos val="outEnd"/>${mostrar(1,0)}</c:dLbls>`;
+    }
+    return `<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx><c:strRef><c:f>${ref(s.col,1)}</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>${escapeHtml(valor(0,s.col))}</c:v></c:pt></c:strCache></c:strRef></c:tx>${forma}${marca}${!linea&&!pastel?'<c:invertIfNegative val="0"/>':''}${dPt}${etiquetas}${cat}<c:val><c:numRef><c:f>${ref(s.col,2,s.fin)}</c:f><c:numCache><c:formatCode>${escapeHtml(g.z)}</c:formatCode>${puntos(s.col,s.fin,true)}</c:numCache></c:numRef></c:val>${linea?'<c:smooth val="0"/>':''}</c:ser>`;
+  };
+  const conNumero=g.series.map((s,i)=>({s,i,linea:g.tipo==='line'||!!s.limite})), barras=conNumero.filter(x=>!x.linea), lineas=conNumero.filter(x=>x.linea);
+  let area='';
+  if(pastel){
+    const t=g.tipo==='pie'?'pieChart':'doughnutChart';
+    area=`<c:${t}><c:varyColors val="1"/>${serie(g.series[0],0,false)}<c:firstSliceAng val="0"/>${g.tipo==='pie'?'':'<c:holeSize val="52"/>'}</c:${t}>`;
+  }else{
+    const ejes='<c:axId val="111111111"/><c:axId val="222222222"/>', linea=c=>`<c:spPr><a:ln w="9525">${relleno(c)}</a:ln></c:spPr>`;
+    if(barras.length)area+=`<c:barChart><c:barDir val="${g.horizontal?'bar':'col'}"/><c:grouping val="${g.apilada?'stacked':'clustered'}"/><c:varyColors val="0"/>${barras.map(x=>serie(x.s,x.i,false)).join('')}<c:gapWidth val="${barras.length>1&&!g.apilada?70:45}"/>${g.apilada?'<c:overlap val="100"/>':''}${ejes}</c:barChart>`;
+    if(lineas.length)area+=`<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>${lineas.map(x=>serie(x.s,x.i,true)).join('')}<c:marker val="1"/>${ejes}</c:lineChart>`;
+    const negativos=g.series.some(s=>{for(let r=1;r<s.fin;r++)if(valor(r,s.col)<0)return true;return false;});
+    area+=`<c:catAx><c:axId val="111111111"/><c:scaling><c:orientation val="${g.horizontal?'maxMin':'minMax'}"/></c:scaling><c:delete val="0"/><c:axPos val="${g.horizontal?'l':'b'}"/><c:numFmt formatCode="${zCat.includes('yy')?'dd/mm':'General'}" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>${linea('BFB8A5')}${texto(900,NF_XL.gris)}<c:crossAx val="222222222"/><c:crosses val="autoZero"/><c:auto val="0"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/>${g.horizontal?'<c:tickLblSkip val="1"/>':''}<c:noMultiLvlLbl val="1"/></c:catAx>`
+      +`<c:valAx><c:axId val="222222222"/><c:scaling><c:orientation val="minMax"/>${negativos?'':'<c:min val="0"/>'}</c:scaling><c:delete val="0"/><c:axPos val="${g.horizontal?'b':'l'}"/><c:majorGridlines>${linea('ECE6D8')}</c:majorGridlines><c:numFmt formatCode="${escapeHtml(zCorto)}" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${texto(900,NF_XL.gris)}<c:crossAx val="111111111"/><c:crosses val="${g.horizontal?'max':'autoZero'}"/><c:crossBetween val="between"/></c:valAx>`;
+  }
+  const leyenda=pastel||g.series.length>1?`<c:legend><c:legendPos val="${pastel?'r':'b'}"/><c:overlay val="0"/>${texto(900,NF_XL.tinta)}</c:legend>`:'';
+  return `<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1300" b="1">${relleno(NF_XL.tinta)}</a:defRPr></a:pPr><a:r><a:rPr lang="es-MX" sz="1300" b="1">${relleno(NF_XL.tinta)}</a:rPr><a:t>${escapeHtml(g.titulo)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>${area}</c:plotArea>${leyenda}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>${relleno('FFFFFF')}<a:ln w="9525">${relleno(NF_XL.borde)}</a:ln></c:spPr></c:chartSpace>`;
+}
+/* Completa orientación, tamaño y lugar de la gráfica (a la derecha de los datos). */
+function nfArmarGrafica(h,g){
+  const n=g.cat.fin-1, pastel=g.tipo==='pie'||g.tipo==='doughnut'; if(n<1)return null;
+  const largo=h.filas.slice(1,g.cat.fin).reduce((m,f)=>Math.max(m,typeof f[g.cat.col].v==='string'?f[g.cat.col].v.length:0),0);
+  g.horizontal=g.tipo==='bar'&&!g.series.some(s=>s.limite)&&largo>9;
+  const renglon=g.series.length>1&&!g.apilada?34:23;
+  const [ancho,alto]=pastel?[640,Math.max(400,n*18+70)]:g.horizontal?[780,Math.max(320,n*renglon+110)]:[Math.max(640,Math.min(1500,n*36+150)),400];
+  g.pos={col:h.filas[0].length+1,fila:1,ancho,alto};
+  if(loadedMonth)g.titulo+=` · ${loadedMonth} ${loadedYear}`;
+  return g;
+}
+/* Convierte el texto que muestra la página ("$1,234.50", "12.3%", "05/11/2026") en un valor real de Excel con su formato. */
+function nfCeldaExcel(texto,esCodigo){
+  const s=String(texto??'').replace(/[🏆⚠]\uFE0F?/gu,'').replace(/✔\uFE0F?/gu,'Cumplida').replace(/\s+/g,' ').trim();
+  const numero=(v,z)=>({v,t:'n',est:{z,h:'right'}}), n=t=>Number(t.replace(/[$,%\s]/g,''));
+  let m;
+  if(!esCodigo){
+    if(/^-?\$\s?-?[\d,]+(\.\d+)?$/.test(s))return numero(n(s),s.includes('.')?'"$"#,##0.00':'"$"#,##0');
+    if((m=/^-?[\d,]+(?:\.(\d+))?\s?%$/.exec(s)))return numero(Math.round(n(s)*1e6)/1e8,'0'+(m[1]?'.'+'0'.repeat(m[1].length):'')+'%');
+    if((m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s)))return {v:Date.UTC(+m[3],m[2]-1,+m[1])/864e5+25569,t:'n',est:{z:'dd/mm/yyyy',h:'center'}};
+    if(/^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(s)&&!/^0\d/.test(s))return numero(n(s),s.includes('.')?'#,##0.00':'#,##0');
+  }
+  return {v:s,t:'s',est:{h:/^(--|)$/.test(s)?'right':'left'}};
+}
+function nfAnchosExcel(filas,saltar){
+  return filas[0].map((_,c)=>({wch:Math.min(48,Math.max(11,...filas.map((f,r)=>{
+    if(saltar?.has(r+','+c))return 0; const x=f[c], z=x.est?.z||'';
+    if(typeof x.v!=='number')return Math.ceil(String(x.v).length*(r?1:.8))+3;
+    return z.includes('yy')?12:Math.round(Math.abs(x.v)).toLocaleString('es-MX').length+(z.includes('.')?3:0)+4;})))}));
+}
+const nfCabezaExcel=t=>({v:t,t:'s',est:{...NF_XL_CABEZA,h:'center'}});
+const nfPieExcel=c=>({...c,est:{...c.est,b:1,color:NF_XL.tinta,fill:NF_XL.cabeza}});
+const nfVestir=c=>({...c,est:{borde:NF_XL.borde,abajo:1,v:'center',color:NF_XL.tinta,...c.est}});
+/* Qué se grafica en cada tabla (por su tbody): columna de categorías y columnas de valores, por encabezado. */
+const NF_XL_TABLAS={
+  tablaCallCenterBody:{cat:'Sucursal',series:['Call Center ($)','Tienda ($)'],apilada:true},
+  tablaUnidadesProductosBody:{cat:'Producto',series:['Unidades']},
+  tablaMermaProductosBody:{cat:'Producto',series:['Valor ($)']},
+  tablaMermaSucursalBody:{cat:'Sucursal',series:['Cortesías ($)']},
+  tablaPromocionesBody:{cat:'Promoción',series:['Ingresos ($)']},
+  tablaVendedoresBody:{cat:'Vendedor',series:['Ingresos ($)']},
+  tablaRetProductosBody:{cat:'Producto',series:['Piezas']},
+  tablaRetProdSucBody:{cat:'Sucursal',series:['Piezas']},
+  tablaRetSucursalBody:{cat:'Sucursal',series:['Devuelto']},
+  tablaRetFoliosBody:{cat:'Folio',series:['Monto']},
+  tablaMetaSucursalesBody:{cat:'Sucursal',series:['Vendido','Meta mes']},
+  tablaMetaSupervisoresBody:{cat:'Supervisor',series:['Vendido','Meta mes']},
+  tablaMetaDetalleBody:{cat:'Fecha',series:['Venta','Objetivo'],tipo:'line'}
+};
+const NF_XL_MAX_BARRAS=25;
+const nfTituloTarjeta=(card,otro)=>repairText(card?.querySelector('h3')?.textContent||otro||'Datos').replace(/\s+/g,' ').trim();
+function nfHojaDeTabla(table,titulo){
+  const trs=[...table.querySelectorAll('tr')], cabeza=[...(table.tHead?.rows[0]?.cells||[])].map(c=>c.textContent.replace(/\s+/g,' ').trim());
+  let filas=[], uniones=[], sinAncho=new Set(), fin=1;
+  trs.forEach(tr=>{
+    const enCabeza=tr.parentNode===table.tHead, enPie=tr.parentNode===table.tFoot, f=[];
+    [...tr.cells].forEach(td=>{
+      const c=f.length, r=filas.length;
+      if(enCabeza){f.push(nfCabezaExcel(td.textContent.replace(/\s+/g,' ').trim()));return;}
+      const x=nfCeldaExcel(td.innerText,cabeza[c]==='Folio');
+      if(x.est.z?.includes('%')){
+        const cls=td.className+' '+[...td.querySelectorAll('.ret-pill')].map(e=>e.className).join(' ');
+        const color=/\bbad\b|-(red|rose)-/.test(cls)?NF_XL.bad:/\bmid\b|-amber-/.test(cls)?NF_XL.warn:/\bok\b|-(emerald|green)-/.test(cls)?NF_XL.ok:'';
+        if(color)Object.assign(x.est,{color,b:1});
+      }
+      if(cabeza[c]==='#')x.est.h='center';
+      const y=nfVestir(x); f.push(enPie?nfPieExcel(y):y);
+      if(td.colSpan>1){uniones.push([r,c,c+td.colSpan-1]);sinAncho.add(r+','+c);for(let k=1;k<td.colSpan;k++){const v=nfVestir({v:'',t:'s',est:{}});f.push(enPie?nfPieExcel(v):v);}}
+    });
+    if(!enCabeza&&!f.some(x=>x.v!==''))return;
+    filas.push(f); if(!enCabeza&&!enPie)fin=filas.length;
+  });
+  if(!filas.length)return null;
+  // Las columnas que en la página son solo una barra de progreso no llevan datos: se omiten.
+  const ancho=Math.max(...filas.map(f=>f.length)); filas.forEach(f=>{while(f.length<ancho)f.push(nfVestir({v:'',t:'s',est:{}}));});
+  const quedan=[...Array(ancho).keys()].filter(c=>filas.length<2||filas.slice(1).some(f=>f[c].v!=='')||uniones.some(u=>u[1]===0&&u[2]>=c));
+  filas=filas.map(f=>quedan.map(c=>f[c]));
+  const saltar=new Set([...sinAncho].map(k=>{const [r,c]=k.split(',');return r+','+quedan.indexOf(+c);}));
+  const merges=uniones.map(([r,a,b])=>{const q=quedan.map((c,i)=>c>=a&&c<=b?i:-1).filter(i=>i>=0);return {s:{r,c:q[0]},e:{r,c:q[q.length-1]}};}).filter(m=>m.e.c>m.s.c);
+  const h={nombre:titulo,filas,merges,cols:nfAnchosExcel(filas,saltar),rows:[{hpt:28}],congelar:{filas:1,columnas:0},graficas:[]};
+  const def=NF_XL_TABLAS[table.tBodies[0]?.id], buscar=t=>filas[0].findIndex(c=>claveTexto(c.v)===claveTexto(t));
+  if(def){
+    const cat=buscar(def.cat), cols=def.series.map(buscar);
+    if(cat>=0&&cols.every(c=>c>=0)){
+      const tope=def.cat==='Sucursal'||def.tipo==='line'?fin:Math.min(fin,NF_XL_MAX_BARRAS+1);
+      const ultima=c=>{let r=tope;while(r>1&&typeof filas[r-1][c].v!=='number')r--;return r;};
+      const fines=cols.map(ultima), hasta=Math.max(...(def.tipo==='line'?fines:fines.map((f,i)=>i&&fines.length>1?Math.min(...fines):f)));
+      const colores=[NF_XL.azul,NF_XL.oro];
+      const g=nfArmarGrafica(h,{tipo:def.tipo||'bar',apilada:!!def.apilada,titulo:titulo+(tope<fin?` (primeros ${NF_XL_MAX_BARRAS})`:''),cat:{col:cat,fin:hasta},
+        series:cols.map((c,i)=>({col:c,fin:def.tipo==='line'?fines[i]:hasta,color:colores[i],punteada:def.tipo==='line'&&i===1})).filter(s=>s.fin>1),z:filas[1]?.[cols[0]]?.est?.z||'#,##0'});
+      if(g&&g.series.length)h.graficas.push(g);
+    }
+  }
+  return h;
+}
+/* Encabezado de la primera columna al descargar una gráfica. */
+const NF_XL_CATEGORIA=[[/Familia/,'Familia'],[/MetodosPago/,'Método de pago'],[/DiasSemana|RetSemana/,'Día de la semana'],[/Dias/,'Fecha'],[/Tendencia/,'Día del mes'],[/Horas/,'Hora'],[/Productos/,'Producto'],[/Sucursal|CallCenter|RetPct/,'Sucursal']];
+function nfHojaDeGrafica(id,titulo){
+  const info=chartExportData[id]; if(!info||!info.labels.length)return null;
+  const args=chartLastArgs[id]||[], tipo=info.multi?'line':args[1], extra=args[5]||{}, limite=typeof extra.limit==='number'?extra.limit/100:null;
+  const series=info.multi||[{label:info.label||'Valor',data:info.data}], nombres=extra.nombres||info.labels;
+  const pct=/%/.test(series[0].label), dinero=!pct&&/\$|ingreso|venta|meta/i.test(series[0].label), n=info.labels.length;
+  const z=pct?'0.00%':dinero?'"$"#,##0.00':series[0].data.every(v=>v===null||Number.isInteger(Number(v)))?'#,##0':'#,##0.00';
+  const celda=(v,mas)=>v===null||v===undefined||v===''?nfVestir({v:'',t:'s',est:{}}):nfVestir({v:pct?Number(v)/100:Number(v),t:'n',est:{z,h:'right'},...mas});
+  const pastel=tipo==='pie'||tipo==='doughnut', total=!pct&&!info.multi&&n>1&&!/promedio/i.test(series[0].label), suma=pastel||total?series[0].data.reduce((a,v)=>a+(Number(v)||0),0):0;
+  const filas=[[NF_XL_CATEGORIA.find(([re])=>re.test(id))?.[1]||'Categoría',...series.map(s=>s.label),...(limite!==null?['Máximo permitido']:[]),...(pastel?['% del total']:[])].map(nfCabezaExcel)];
+  const parte=(v,f)=>nfVestir({v,t:'n',f,est:{z:'0.0%',h:'right',color:NF_XL.gris}});
+  info.labels.forEach((_,i)=>{
+    const f=[nfVestir(nfCeldaExcel(nombres[i])),...series.map(s=>celda(s.data[i]))];
+    if(limite!==null){f[1].est={...f[1].est,b:1,color:f[1].v>limite?NF_XL.bad:NF_XL.ok};f.push(nfVestir({v:limite,t:'n',est:{z,h:'right',color:NF_XL.gris}}));}
+    if(pastel)f.push(parte(suma>0?(Number(series[0].data[i])||0)/suma:0,total?`IF(B$${n+2}=0,0,B${i+2}/B$${n+2})`:undefined));
+    filas.push(f);
+  });
+  if(total)filas.push([nfVestir({v:'TOTAL',t:'s',est:{h:'left'}}),nfVestir({v:suma,t:'n',f:`SUM(B2:B${n+1})`,est:{z,h:'right'}}),...(pastel?[parte(suma>0?1:0,`SUM(C2:C${n+1})`)]:[])].map(nfPieExcel));
+  const h={nombre:titulo,filas,cols:nfAnchosExcel(filas),rows:[{hpt:28}],congelar:{filas:1,columnas:0},graficas:[]};
+  const hex=c=>c.slice(1,7).toUpperCase(), fin=n+1, ultima=s=>{let r=n;while(r>0&&(s.data[r-1]===null||s.data[r-1]===undefined))r--;return r+1;};
+  const ser=series.map((s,i)=>({col:i+1,fin:ultima(s),color:i?NF_XL.oro:NF_XL.azul,punteada:i>0,
+    colores:pastel?info.labels.map((_,k)=>hex(LX_PAL.light[k%LX_PAL.light.length])):limite!==null?s.data.map(v=>Number(v)/100>limite?'DC2626':'10B981'):undefined})).filter(s=>s.fin>1);
+  if(limite!==null)ser.push({col:2,fin,color:'DC2626',limite:true});
+  const g=ser.length?nfArmarGrafica(h,{tipo,titulo:titulo+(/^chart(Sucursales|CCDias)$/.test(id)?` · ${info.label}`:''),cat:{col:0,fin},series:ser,z}):null;
+  if(g)h.graficas.push(g);
+  return h;
+}
+function nfHojaDeLista(ul,titulo){
+  const filas=[['Nombre','Ingresos ($)'].map(nfCabezaExcel),...[...ul.children].map(li=>{const s=li.querySelectorAll('span');return [nfVestir(nfCeldaExcel(s[0]?.innerText,true)),nfVestir(nfCeldaExcel(s[1]?.innerText))];})];
+  const h={nombre:titulo,filas,cols:nfAnchosExcel(filas),rows:[{hpt:28}],congelar:{filas:1,columnas:0},graficas:[]};
+  let fin=1; while(fin<filas.length&&fin<=NF_XL_MAX_BARRAS&&typeof filas[fin][1].v==='number')fin++;
+  const g=fin>1&&nfArmarGrafica(h,{tipo:'bar',titulo:titulo+(fin<filas.length?` (primeros ${fin-1})`:''),cat:{col:0,fin},series:[{col:1,fin,color:NF_XL.azul}],z:'"$"#,##0.00'});
+  if(g)h.graficas.push(g);
+  return h;
+}
+function nfDescargarTarjeta(card){
+  const table=card.querySelector('table'), ul=card.querySelector('ul[id]'), canvas=card.querySelector('canvas'), titulo=nfTituloTarjeta(card);
+  const h=table?nfHojaDeTabla(table,titulo):ul?nfHojaDeLista(ul,titulo):canvas?nfHojaDeGrafica(canvas.id,titulo):null;
+  if(!h)return alert('No hay datos para descargar con los filtros actuales.');
+  downloadExcel(`${slugifyFilename(titulo)}.xlsx`,[h]);
+}
+/* Detalle de sucursales por día: la hoja con la forma de la tabla y otra con la gráfica de venta contra meta acumulada. */
+function descargarSucursalesPorDia(){
+  const exp=metaSucursalDiaExport; if(exp.length<2)return;
+  const detalle={nombre:'Sucursales por día',filas:exp,...exp.opciones}, filas=[['Sucursal','Vendido acumulado','Meta acumulada','% Cumplimiento'].map(nfCabezaExcel)];
+  for(let r=1;r+3<exp.length;r+=3){
+    const de=(k,est)=>{const c=exp[r+k][1];return nfVestir({v:c.v,t:c.t,f:`'${detalle.nombre}'!B${r+k+1}`,est:{h:'right',...est}});};
+    filas.push([nfVestir({v:exp[r][0].v,t:'s',est:{h:'left'}}),de(1,{z:'"$"#,##0'}),de(2,{z:'"$"#,##0'}),de(0,{z:'0.0%',b:1,color:exp[r][1].est.color})]);
+  }
+  const resumen={nombre:'Gráfica',filas,cols:nfAnchosExcel(filas),rows:[{hpt:28}],congelar:{filas:1,columnas:0},graficas:[]}, fin=filas.length;
+  const g=nfArmarGrafica(resumen,{tipo:'bar',titulo:'Venta y meta acumuladas por sucursal',cat:{col:0,fin},series:[{col:1,fin,color:NF_XL.azul},{col:2,fin,color:NF_XL.oro}],z:'"$"#,##0'});
+  if(g)resumen.graficas.push(g);
+  downloadExcel(`detalle-sucursales-por-dia-${slugifyFilename(`${loadedMonth} ${loadedYear}`)}.xlsx`,[detalle,resumen]);
 }
 function ensureUniversalDownloadButtons(){
   document.querySelectorAll('#dashboardApp .dashboard-card, #metaProgressPage .dashboard-card, #returnsPage .dashboard-card').forEach(card=>{
@@ -5934,27 +6248,10 @@ function ensureUniversalDownloadButtons(){
     const button=document.createElement('button');
     button.type='button';
     button.className='universal-download';
-    button.title='Descargar datos (Excel)';
+    button.title='Descargar Excel con gráfica';
     button.setAttribute('aria-label',button.title);
     button.innerHTML='<span aria-hidden="true">↓</span>';
-    button.addEventListener('click',()=>{
-      const nombre=slugifyFilename(card.querySelector('h3')?.textContent||'datos');
-      if(table){
-        const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>c.innerText.trim()));
-        downloadExcel(rows, `${nombre}.xlsx`, nombre);
-      }else if(list){
-        downloadList(list.id);
-      }else if(canvas){
-        const info=chartExportData[canvas.id];
-        let rows;
-        if(info&&info.multi){
-          rows=[['Categoría',...info.multi.map(s=>s.label)], ...info.labels.map((lab,i)=>[lab,...info.multi.map(s=>s.data[i])])];
-        }else{
-          rows=info?[['Categoría',info.label||'Valor'],...info.labels.map((lab,i)=>[lab,info.data[i]])]:[['Sin datos disponibles']];
-        }
-        downloadExcel(rows, `${nombre}.xlsx`, nombre);
-      }
-    });
+    button.addEventListener('click',()=>nfDescargarTarjeta(card));
     card.appendChild(button);
     card.dataset.exportReady='1';
   });
