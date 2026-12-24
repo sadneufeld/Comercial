@@ -2311,6 +2311,191 @@ html[data-theme="light"] .module-button:hover,html[data-theme="light"] .module-b
 html[data-theme="light"] .module-button:hover small{color:#5f4c27!important}
 html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,255,255,.6)!important;color:#76581f!important}
 </style>
+<style id="acabado-fino">
+/* ===== Acabado fino: mismo diseño, mejor ejecutado =====
+   No cambia colores, letra ni estructura: corrige alineaciones, sombras, contrastes y movimiento.
+   El atributo repetido solo sube la especificidad para ganar a las capas anteriores. */
+html[data-theme][data-theme][data-theme]{--sale:cubic-bezier(.23,1,.32,1)}
+
+/* 1. Encabezado: aire parejo arriba y abajo, título e icono en la misma línea y botones de igual altura. */
+@media (min-width:641px){html[data-theme][data-theme][data-theme] .analysis-toolbar{padding:28px 28px 26px!important;gap:20px!important}}
+html[data-theme][data-theme][data-theme] .analysis-toolbar h1{display:flex!important;align-items:center;justify-content:center;gap:14px}
+html[data-theme][data-theme][data-theme] .nf-h1-ico{width:48px;height:48px;margin:0;border-radius:14px;flex:none;background:linear-gradient(160deg,color-mix(in srgb,var(--ac-tx) 16%,transparent),color-mix(in srgb,var(--ac-tx) 6%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac-tx) 22%,transparent)}
+html[data-theme][data-theme][data-theme] .nf-h1-ico .nf-ico{width:25px;height:25px}
+html[data-theme][data-theme][data-theme] .toolbar-actions{align-items:center!important}
+html[data-theme][data-theme][data-theme] .toolbar-button{min-height:44px!important;height:auto;padding:0 16px!important;gap:8px!important;font-size:13px!important;border-radius:13px!important}
+html[data-theme][data-theme][data-theme] .toolbar-button-icon{width:22px!important;height:22px!important;background:none!important;box-shadow:none!important}
+html[data-theme][data-theme][data-theme] .toolbar-button svg{width:17px;height:17px}
+html[data-theme][data-theme][data-theme] .toolbar-button.lx-theme-btn{width:44px;height:44px;padding:0!important;min-width:0!important;flex:none}
+html[data-theme][data-theme][data-theme] .lx-theme-btn svg{width:19px;height:19px}
+
+/* 2. Sombras: capas cortas y limpias en lugar de una mancha café bajo cada tarjeta. */
+html[data-theme="light"][data-theme][data-theme] :is(.dashboard-card,.dashboard-card:has(table),.chart-card-animate,.kpi-card,.analysis-toolbar){box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(140,115,60,.1),0 1px 2px rgba(80,60,20,.05),0 8px 18px -10px rgba(80,60,20,.13),0 26px 44px -34px rgba(80,60,20,.26)!important}
+html[data-theme="light"][data-theme][data-theme] :is(.dashboard-card:not(:has(table)),.chart-card-animate,.kpi-card):hover{box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(184,146,74,.32),0 2px 4px rgba(80,60,20,.05),0 16px 28px -14px rgba(80,60,20,.2),0 34px 54px -36px rgba(80,60,20,.32)!important}
+/* El panel de filtros cerrado ya no deja su sombra asomada en el borde izquierdo. */
+html[data-theme][data-theme][data-theme] body:not(.sidebar-open) .analysis-sidebar{box-shadow:none!important;border-color:transparent!important}
+
+/* 3. Indicadores: el color de cada tarjeta se percibe en el vidrio, no solo en el borde. */
+html[data-theme="light"][data-theme][data-theme] .kpi-card{background-color:color-mix(in srgb,rgb(var(--neon-l,184,146,74)) 5%,rgba(255,255,255,.72))!important;border-color:rgba(var(--neon-l,184,146,74),.42)!important}
+html[data-theme][data-theme][data-theme] .kpi-card p.uppercase{font-size:11.5px!important;letter-spacing:.07em!important}
+html[data-theme][data-theme][data-theme] .kpi-card .kpi-icon{border-radius:12px!important}
+html[data-theme="dark"][data-theme][data-theme] .kpi-card .kpi-icon{background:rgba(var(--neon,77,163,255),.17)!important;color:rgb(var(--neon,77,163,255))!important;box-shadow:inset 0 0 0 1px rgba(var(--neon,77,163,255),.38),0 0 16px -4px rgba(var(--neon,77,163,255),.55)!important}
+
+/* 4. Títulos de sección: la línea que los acompaña se desvanece con el acento del tema. */
+html[data-theme][data-theme][data-theme] .dashboard-section-kicker{font-size:12px!important;letter-spacing:.1em!important;color:var(--mu)!important}
+html[data-theme][data-theme][data-theme] .dashboard-section-kicker::after{background:linear-gradient(90deg,var(--bd-hi),transparent)!important}
+
+/* 5. Gráficas y tablas: sin el marco fantasma alrededor del lienzo; encabezados con esquinas suaves. */
+html[data-theme][data-theme][data-theme] .chart-container{padding:4px 0 0!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-theme][data-theme][data-theme] .chart-container canvas{box-shadow:none!important;border-radius:0!important;background:none!important}
+html[data-theme][data-theme][data-theme] .dashboard-card{position:relative}
+html[data-theme][data-theme][data-theme] .dashboard-card div:has(>table){border-radius:12px;overflow-x:auto}
+html[data-theme][data-theme][data-theme] .dashboard-card h3{font-size:18px!important}
+html[data-theme][data-theme][data-theme] .meta-progress-track{height:9px!important;border-radius:999px}
+html[data-theme="light"][data-theme][data-theme] .meta-progress-track{background:rgba(110,92,52,.1)!important;border-color:transparent!important}
+html[data-theme][data-theme][data-theme] :is(.universal-download,[data-table-download],[data-list-download]){width:36px!important;height:36px!important;border-radius:12px!important}
+html[data-theme="light"][data-theme][data-theme] :is(.universal-download,[data-table-download],[data-list-download]){background:rgba(255,255,255,.75)!important;border:1px solid var(--bd)!important;color:var(--ac-tx)!important;box-shadow:0 1px 2px rgba(80,60,20,.06)!important}
+html[data-theme][data-theme][data-theme] :is(.universal-download,[data-table-download],[data-list-download]) span{display:inline-block;transition:transform .2s var(--sale)}
+/* Velocímetro: la cifra ya no toca el eje de la aguja. */
+html[data-theme][data-theme][data-theme] .lx-gauge{padding-bottom:16px}
+html[data-theme][data-theme][data-theme] .lx-gauge-pct{transform:translateY(12px);font-size:23px}
+html[data-theme][data-theme][data-theme] .lx-gauge-amount{font-size:1.6rem}
+
+/* 6. Filtros: flechas centradas en su recuadro e iconos que no deslumbran de noche. */
+html[data-theme][data-theme][data-theme] .accordion-chevron{place-content:center!important}
+html[data-theme][data-theme][data-theme] .accordion-chevron::before{transform:translateY(-2px) rotate(45deg)}
+html[data-theme="dark"][data-theme][data-theme] .filter-summary-icon{background:rgba(124,156,255,.15)!important;color:#b4c4ff!important;box-shadow:inset 0 0 0 1px rgba(124,156,255,.3)!important}
+html[data-theme][data-theme][data-theme] :is(.sidebar-filter-group,.filter-accordion){transition:border-color .2s ease,background-color .2s ease}
+html[data-theme][data-theme][data-theme] :is(.sidebar-filter-group,.filter-accordion)[open]{border-color:var(--bd-hi)!important}
+
+/* 7. Acceso e inicio. */
+html[data-theme="light"][data-theme][data-theme] .home-period-picker{background:rgba(255,255,255,.6)!important;border-color:var(--bd)!important}
+html[data-theme="light"][data-theme][data-theme] .home-period-picker :is(.home-period-picker-title,.filter-label){color:var(--mu)!important}
+html[data-theme][data-theme][data-theme] .module-button{border-radius:17px!important}
+html[data-theme][data-theme][data-theme] .module-button strong{font-size:16px}
+html[data-theme][data-theme][data-theme] .module-button small{font-size:13px;opacity:1!important}
+html[data-theme][data-theme][data-theme] .module-button:not(:hover) .module-icon{background:linear-gradient(160deg,color-mix(in srgb,var(--ac-tx) 15%,transparent),color-mix(in srgb,var(--ac-tx) 5%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac-tx) 18%,transparent)!important}
+html[data-theme][data-theme][data-theme] .nf-login-title{font-size:27px}
+html[data-theme][data-theme][data-theme] .nf-login-card .nf-login-sub{font-size:14px;text-wrap:balance}
+html[data-theme][data-theme][data-theme] .nf-login-card .nf-campo input{height:48px!important;min-height:48px!important}
+html[data-theme][data-theme][data-theme] .nf-login-card .nf-btn-primario{min-height:48px;margin-top:6px;font-size:15px}
+html[data-theme][data-theme][data-theme] .nf-btn-primario{border:0;color:#fff;background:linear-gradient(135deg,#5866f0,#4338ca);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 20px -10px rgba(67,56,202,.7);transition:transform .16s var(--sale),box-shadow .2s ease,filter .2s ease}
+html[data-theme="dark"][data-theme][data-theme] .nf-btn-primario{background:linear-gradient(135deg,#4d62f0,#7544ee)}
+/* Mientras el archivo del logo no esté en la carpeta, se escribe el nombre en vez de una imagen rota. */
+.home-brand.sin-logo{position:relative;min-height:36px;margin-bottom:18px}
+.home-brand.sin-logo::before{content:"Pastelería Neufeld";font-size:23px;line-height:36px;font-weight:800;letter-spacing:-.03em;color:var(--tx)}
+.home-brand.sin-logo .home-logo{position:absolute;inset:0;margin:auto;width:220px;height:36px;opacity:0}
+
+/* 8. Movimiento. */
+/* Luz que sigue al cursor sobre el vidrio de la tarjeta (la posición la escribe setupAcabado). */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-theme][data-theme][data-theme] :is(.kpi-card,.dashboard-card)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),var(--luz),transparent 72%)}
+  html[data-theme][data-theme][data-theme] :is(.kpi-card,.dashboard-card):hover::before{opacity:1}
+  html[data-theme][data-theme][data-theme] :is(.universal-download,[data-table-download],[data-list-download]):hover span{transform:translateY(2px)}
+  html[data-theme][data-theme][data-theme] .nf-btn-primario:hover{filter:brightness(1.08);transform:translateY(-1px)}
+}
+html[data-theme="light"][data-theme][data-theme]{--luz:rgba(228,205,154,.2)}html[data-theme="dark"][data-theme][data-theme]{--luz:rgba(124,156,255,.13)}
+html[data-theme][data-theme][data-theme] .nf-btn-primario:active{transform:scale(.98)}
+@media (prefers-reduced-motion:no-preference){
+  /* La tarjeta de inicio se arma por partes, en orden de lectura; la franja de color se enciende una vez. */
+  .home-card>*{animation:nfSube .42s cubic-bezier(.23,1,.32,1) backwards}
+  .home-card>:is(.theme-toggle-btn,.nf-cuenta-btn){animation-name:nfAparece}
+  .home-card>.home-brand{animation-delay:.05s}.home-card>:is(h1,.home-period-picker){animation-delay:.1s}.home-card>p{animation-delay:.14s}.home-card>form{animation-delay:.18s}
+  .home-card>.home-menu{animation:none}
+  .home-menu>*{animation:nfSube .42s cubic-bezier(.23,1,.32,1) backwards;animation-delay:.16s}
+  .home-menu>:nth-child(2){animation-delay:.21s}.home-menu>:nth-child(3){animation-delay:.26s}.home-menu>:nth-child(4){animation-delay:.31s}
+  @keyframes nfSube{from{opacity:0;transform:translateY(12px)}}
+  @keyframes nfAparece{from{opacity:0}}
+  .home-card:before{transform-origin:left;animation:nfFranja .8s cubic-bezier(.23,1,.32,1) .1s backwards}
+  @keyframes nfFranja{from{transform:scaleX(0)}}
+  .nf-dialog[open]{animation:nfDialogo .24s cubic-bezier(.23,1,.32,1)}
+  @keyframes nfDialogo{from{opacity:0;transform:translateY(10px) scale(.975)}}
+  .nf-dialog[open]::backdrop{animation:nfAparece .2s ease}
+  .nf-form-error:not([hidden]){animation:nfAviso .32s cubic-bezier(.23,1,.32,1)}
+  @keyframes nfAviso{0%{opacity:0;transform:translateX(-7px)}45%{transform:translateX(4px)}100%{opacity:1;transform:none}}
+  :is(.sidebar-filter-group,.filter-accordion)[open]>:not(summary){animation:nfAbre .22s cubic-bezier(.23,1,.32,1)}
+  @keyframes nfAbre{from{opacity:0;transform:translateY(-6px)}}
+}
+/* Cambio de tema: el nuevo se abre en círculo desde el botón (lo mueve aplicarTema). */
+html.nf-cambio-tema::view-transition-old(root),html.nf-cambio-tema::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* 9. Celular: indicadores de dos en dos y encabezado compacto. */
+@media (max-width:640px){
+  html[data-theme][data-theme][data-theme] .analysis-toolbar{position:relative}
+  html[data-theme][data-theme][data-theme] .analysis-toolbar h1{justify-content:flex-start!important;margin:0!important;padding:0 52px 0 0!important;text-align:left;gap:12px}
+  html[data-theme][data-theme][data-theme] .analysis-toolbar h1{font-size:22px!important}
+  html[data-theme][data-theme][data-theme] .toolbar-brand{display:block!important;align-self:stretch!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important}
+  html[data-theme][data-theme][data-theme] .analysis-toolbar p{text-align:left!important;margin:-8px 0 0 54px!important}
+  #homeScreen .home-brand{margin-top:-20px}
+  html[data-theme][data-theme][data-theme] .nf-h1-ico{width:42px;height:42px;border-radius:12px}
+  html[data-theme][data-theme][data-theme] .toolbar-button{padding:0 12px!important}
+  html[data-theme][data-theme][data-theme] .toolbar-button.lx-theme-btn{position:absolute;top:18px;right:16px;width:44px!important}
+  html[data-theme][data-theme][data-theme] .toolbar-actions .nf-cuenta-toolbar{grid-column:auto;justify-content:flex-start!important}
+  html[data-theme][data-theme][data-theme] .grid:has(>.kpi-card){grid-template-columns:1fr 1fr!important;gap:10px!important}
+  html[data-theme][data-theme][data-theme] .kpi-card{padding:14px!important}
+  html[data-theme][data-theme][data-theme] .kpi-card .kpi-icon{width:30px!important;height:30px!important;border-radius:9px!important}
+  html[data-theme][data-theme][data-theme] .kpi-card .kpi-icon .nf-ico{width:16px;height:16px}
+  html[data-theme][data-theme][data-theme] .kpi-card p.uppercase{font-size:10.5px!important;letter-spacing:.04em!important;padding-right:36px;min-height:2.7em}
+  html[data-theme][data-theme][data-theme] .kpi-card p.text-2xl{font-size:clamp(14px,14cqw,22px)!important}
+  #homeScreen .home-brand{text-align:left;max-width:calc(100% - 92px)}
+  .home-brand.sin-logo::before{font-size:20px}
+  html[data-theme][data-theme][data-theme] .home-card{padding-inline:22px!important}
+}
+/* 10. Contraste. */
+html[data-theme][data-theme][data-theme] .analysis-toolbar h1{background:none!important}
+html[data-theme][data-theme][data-theme] .accordion-chevron{color:var(--mu)!important}
+html[data-theme="light"][data-theme][data-theme]{--warn:#925a0b}
+html[data-theme="light"][data-theme][data-theme] .nf-cuenta-avatar{background:linear-gradient(135deg,#a98238,#745620)}
+
+/* 11. Movimiento con origen: cada cosa sale del control que la abre y vuelve a él. */
+html[data-theme="light"][data-theme][data-theme]{--gota:#8f6c2c}html[data-theme="dark"][data-theme][data-theme]{--gota:#3580d8}
+/* Menú de la cuenta: la silueta (gota) la dibuja nfGota; el menú solo pone el contenido encima. */
+#nfGota{position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:none;overflow:visible;transition:opacity .16s ease}
+#nfGota[hidden]{display:none}
+#nfGota g{filter:drop-shadow(0 12px 18px rgba(40,30,10,.2))}
+html[data-theme="dark"][data-theme][data-theme] #nfGota g{filter:drop-shadow(0 14px 20px rgba(0,0,0,.6))}
+.nf-cuenta-menu{transition:box-shadow .2s ease}
+.nf-cuenta-menu.nf-con-gota{animation:none;background:none;border-color:transparent;box-shadow:none!important;transition:none}
+.nf-cuenta-menu.nf-sale{display:block;background:none;border-color:transparent;box-shadow:none!important;pointer-events:none;transition:none;animation:nfSale .09s ease forwards}
+@keyframes nfSale{to{opacity:0}}
+.nf-cuenta-menu.nf-con-gota:not([hidden])>*{animation:nfBrota .24s cubic-bezier(.23,1,.32,1) backwards;animation-delay:calc(150ms + var(--i,0)*30ms)}
+@keyframes nfBrota{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+
+@media (prefers-reduced-motion:reduce){html[data-theme][data-theme][data-theme] .analysis-sidebar.open :is(.sidebar-filter-group,.filter-accordion){animation:none}html[data-theme][data-theme][data-theme] .analysis-sidebar{transition:none!important}}
+html[data-theme][data-theme][data-theme] :is(#dashboardApp,#metaProgressPage,#returnsPage){transition:none!important}
+@media (prefers-reduced-motion:no-preference){
+  /* Panel de filtros: el botón se expande hasta ser el panel y al cerrar se recoge en el mismo sitio (medidas en nfOrigenPanel). */
+  html[data-theme][data-theme][data-theme] .analysis-sidebar{transform:none!important;visibility:hidden;opacity:0;clip-path:inset(var(--pt,20px) var(--pr,calc(100% - 62px)) var(--pb,calc(100% - 62px)) var(--pl,20px) round 14px);transition:clip-path .3s cubic-bezier(.32,.72,0,1),opacity .1s ease .2s,visibility 0s .3s!important}
+  html[data-theme][data-theme][data-theme] .analysis-sidebar.open{visibility:visible;opacity:1;clip-path:inset(-70px -70px -70px -70px round 60px);transition:clip-path .46s cubic-bezier(.32,.72,0,1),opacity .06s ease,visibility 0s!important}
+  html[data-theme][data-theme][data-theme] .floating-filters:not(.hidden-float){animation:nfBoton .26s cubic-bezier(.23,1,.32,1) .17s backwards}
+  @keyframes nfBoton{from{opacity:0;scale:.86}}
+  html[data-theme][data-theme][data-theme] .analysis-sidebar.open .analysis-sidebar-head>*{animation:nfFila .32s cubic-bezier(.23,1,.32,1) .08s backwards}
+  html[data-theme][data-theme][data-theme] .analysis-sidebar.open :is(.sidebar-filter-group,.filter-accordion){animation:nfFila .34s cubic-bezier(.23,1,.32,1) backwards;animation-delay:calc(110ms + var(--i,0)*34ms)}
+  @keyframes nfFila{from{opacity:0;transform:translate(-10px,8px)}}
+  /* Acordeones: la altura se abre y se cierra de verdad donde el navegador lo permite; en los demás queda el fundido. */
+  html[data-theme][data-theme][data-theme] .accordion-chevron{transition:transform .3s cubic-bezier(.34,1.4,.5,1),background-color .2s ease!important}
+  @supports (interpolate-size:allow-keywords) and selector(::details-content){
+    html[data-theme][data-theme][data-theme] :is(.sidebar-filter-group,.filter-accordion)::details-content{interpolate-size:allow-keywords;height:0;opacity:0;overflow:clip;contain:layout;transition:height .3s cubic-bezier(.23,1,.32,1),opacity .18s ease,content-visibility .3s allow-discrete}
+    html[data-theme][data-theme][data-theme] :is(.sidebar-filter-group,.filter-accordion)[open]::details-content{height:auto;opacity:1}
+  }
+  :is(#productSuggestions,#retProductSuggestions,#calendarioDias):not(.hidden){animation:nfAbre .2s cubic-bezier(.23,1,.32,1)}
+  /* Sol y luna: el que entra gira hasta su sitio. */
+  html[data-theme][data-theme][data-theme] :is(.lx-sun,.lx-moon,.theme-icon-sun,.theme-icon-moon){animation:nfAstro .5s cubic-bezier(.34,1.4,.5,1)}
+  @keyframes nfAstro{from{opacity:0;transform:rotate(-100deg) scale(.5)}}
+}
+/* Descarga lista: la flecha cae y se dibuja una palomita (nfDescargaLista). */
+.nf-palomita{position:absolute;inset:0;margin:auto;width:18px;height:18px;color:var(--good,#1f8a5b);pointer-events:none}
+.nf-palomita path{stroke-dasharray:1;stroke-dashoffset:0}
+/* 12. Fluidez: lo que no está a la vista no se calcula ni se pinta. */
+.dashboard-card{content-visibility:auto;contain-intrinsic-block-size:auto 420px}
+/* La deriva del fondo obligaba a recalcular en cada cuadro el desenfoque de todas las tarjetas: solo se mueve en el inicio. */
+body:not(.home-mode)::before{animation-play-state:paused!important}
+@supports (transition-behavior:allow-discrete){
+  .analysis-sidebar>*{content-visibility:hidden;transition:content-visibility .3s allow-discrete}
+  .analysis-sidebar.open>*{content-visibility:visible}
+}
+.nf-vuelo{position:fixed!important;z-index:900;margin:0!important;pointer-events:none;transform-origin:0 0}
+</style>
 </head>
 <body class="text-slate-800 home-mode nf-bloqueado">
     <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
@@ -3141,7 +3326,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
             <div class="dashboard-section-kicker">Por sucursal</div>
             <section class="space-y-6 mb-6">
                 <div class="dashboard-card bg-white rounded-xl shadow-sm border border-slate-200 p-5"><h3 class="text-lg font-semibold text-slate-800 mb-1">Devoluciones por sucursal ($)</h3><p class="text-sm text-slate-500 mb-4">Monto devuelto, de mayor a menor.</p><div class="chart-container tall sucursal-compact"><canvas id="chartRetSucursal"></canvas></div></div>
-                <div class="dashboard-card bg-white rounded-xl shadow-sm border border-slate-200 p-5"><h3 class="text-lg font-semibold text-slate-800 mb-1">% de devolución sobre la venta por sucursal</h3><p class="text-sm text-slate-500 mb-4">Qué parte de la venta de cada sucursal se devolvió. El máximo permitido es 3%: la línea punteada lo marca y las barras rojas lo superan.</p><div id="retAlertaPct" class="ret-alert ok" role="status"></div><div class="chart-container tall sucursal-compact"><canvas id="chartRetPct"></canvas></div></div>
+                <div class="dashboard-card bg-white rounded-xl shadow-sm border border-slate-200 p-5"><h3 class="text-lg font-semibold text-slate-800 mb-1">% de devolución sobre la venta por sucursal</h3><p class="text-sm text-slate-500 mb-4">Qué parte de la venta de cada sucursal se devolvió. El máximo permitido es 2%: la línea punteada lo marca y las barras rojas lo superan.</p><div id="retAlertaPct" class="ret-alert ok" role="status"></div><div class="chart-container tall sucursal-compact"><canvas id="chartRetPct"></canvas></div></div>
             </section>
             <div class="dashboard-section-kicker">Tendencia</div>
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
@@ -3170,7 +3355,7 @@ html[data-theme="light"] .module-button:hover .module-icon{background:rgba(255,2
             </section>
             <section class="space-y-6 mb-6">
                 <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetProdSucBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Producto más devuelto por sucursal</h3><p class="text-sm text-slate-500 mb-4">El producto con más piezas devueltas en cada sucursal.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Producto</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Monto</th><th scope="col" class="py-3 px-3 text-right">Peso en la sucursal</th></tr></thead><tbody id="tablaRetProdSucBody" class="divide-y divide-slate-100"></tbody></table></div></div>
-                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetSucursalBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Resumen por sucursal</h3><p class="text-sm text-slate-500 mb-4">Devolución frente a la venta de cada sucursal. En rojo, con ⚠: supera el 3% máximo permitido; en ámbar: está cerca del límite; en verde: dentro de lo permitido.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Supervisor</th><th scope="col" class="py-3 px-3 text-center">Folios</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Devuelto</th><th scope="col" class="py-3 px-3 text-right">Venta</th><th scope="col" class="py-3 px-3 text-right">% devolución</th></tr></thead><tbody id="tablaRetSucursalBody" class="divide-y divide-slate-100"></tbody><tfoot id="tablaRetSucursalFoot" class="text-sm font-bold text-slate-800 bg-slate-50 sticky bottom-0"></tfoot></table></div></div>
+                <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetSucursalBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Resumen por sucursal</h3><p class="text-sm text-slate-500 mb-4">Devolución frente a la venta de cada sucursal. En rojo, con ⚠: supera el 2% máximo permitido; en ámbar: está cerca del límite; en verde: dentro de lo permitido.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Supervisor</th><th scope="col" class="py-3 px-3 text-center">Folios</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-right">Devuelto</th><th scope="col" class="py-3 px-3 text-right">Venta</th><th scope="col" class="py-3 px-3 text-right">% devolución</th></tr></thead><tbody id="tablaRetSucursalBody" class="divide-y divide-slate-100"></tbody><tfoot id="tablaRetSucursalFoot" class="text-sm font-bold text-slate-800 bg-slate-50 sticky bottom-0"></tfoot></table></div></div>
                 <div class="dashboard-card relative bg-white rounded-xl shadow-sm border border-slate-200 p-5 overflow-hidden flex flex-col"><button type="button" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white/95 hover:bg-slate-50 text-slate-500 hover:text-slate-700 shadow-sm transition-colors" title="Descargar Excel con gráfica" aria-label="Descargar Excel con gráfica" data-table-download="tablaRetFoliosBody"><span class="download-icon">↓</span></button><h3 class="text-lg font-semibold text-slate-800 mb-1 pr-10">Folios con mayor monto devuelto</h3><p class="text-sm text-slate-500 mb-4">Los 15 folios con más dinero devuelto; útiles para revisar casos puntuales.</p><div class="overflow-y-auto max-h-[420px]"><table class="w-full text-sm text-left text-slate-600 table-row-hover"><thead class="text-xs text-slate-700 uppercase bg-slate-100 sticky top-0 z-10"><tr><th scope="col" class="py-3 px-3 text-center w-12">#</th><th scope="col" class="py-3 px-3">Folio</th><th scope="col" class="py-3 px-3">Sucursal</th><th scope="col" class="py-3 px-3">Fecha</th><th scope="col" class="py-3 px-3 text-center">Piezas</th><th scope="col" class="py-3 px-3 text-center">Productos</th><th scope="col" class="py-3 px-3 text-right">Monto</th></tr></thead><tbody id="tablaRetFoliosBody" class="divide-y divide-slate-100"></tbody></table></div></div>
             </section>
         </div>
@@ -3848,28 +4033,150 @@ function nfCuentaPintar(){
   $('homeAdminUsuariosBtn').hidden=!esAdmin;
   $('homeAdminModuloBtn').hidden=!esAdmin;
 }
+/* ===== Gota del menú de la cuenta =====
+   La silueta es un solo parámetro p: 0 = dentro del avatar, 1 = menú abierto. Abrir y cerrar recorren el mismo
+   camino en sentidos opuestos, así que se puede interrumpir en cualquier punto sin saltos. Se dibuja con
+   geometría y no con el filtro «gooey» de desenfoque, que es pesado y poco fiable en Safari. */
+const nfGota=(()=>{
+  const lim=v=>Math.max(0,Math.min(1,v)), mez=(a,b,t)=>a+(b-a)*t, suave=t=>1-(1-t)*(1-t);
+  const rebote=t=>1+1.8*Math.pow(t-1,3)+.8*Math.pow(t-1,2);
+  let svg=null, cuello, cuerpo, hueco, p=0, raf=0, g=null;
+  const crear=()=>{
+    document.body.insertAdjacentHTML('beforeend','<svg id="nfGota" aria-hidden="true" hidden><clipPath id="nfGotaHueco"><path clip-rule="evenodd"/></clipPath><g clip-path="url(#nfGotaHueco)"><path/><rect/></g></svg>');
+    svg=$('nfGota'); hueco=svg.querySelector('clipPath path'); cuello=svg.querySelector('g path'); cuerpo=svg.querySelector('rect');
+  };
+  const ver=si=>svg.toggleAttribute('hidden',!si); // <svg> no tiene la propiedad .hidden
+  const pintar=()=>{
+    const {x,y,r,m,s,menu}=g, cae=suave(lim(p/.42)), abre=lim((p-.3)/.7), e=abre?rebote(abre):0, h=abre?rebote(Math.pow(abre,1.25)):0;
+    const rg=mez(r*.72,13,cae), yg=mez(y,(s>0?m.top:m.bottom)+s*14,cae);
+    const izq=mez(x-rg,m.left,e), der=mez(x+rg,m.right,e), cerca=mez(yg-s*rg,s>0?m.top:m.bottom,e), lejos=mez(yg+s*rg,s>0?m.bottom:m.top,h);
+    const an=der-izq, al=Math.abs(lejos-cerca), tono=Math.round(100*(1-lim(abre*2.8)));
+    const col=`color-mix(in srgb,var(--gota) ${tono}%,var(--solid,#fff))`;
+    cuerpo.setAttribute('x',izq);cuerpo.setAttribute('y',Math.min(cerca,lejos));cuerpo.setAttribute('width',an);cuerpo.setAttribute('height',al);
+    cuerpo.setAttribute('rx',Math.min(an/2,al/2,mez(40,16,lim(abre*1.2))));
+    cuerpo.style.fill=col; cuerpo.style.stroke='var(--bd,#e4e7ec)'; cuerpo.style.strokeOpacity=lim(abre*2-1);
+    // El contenido solo se ve dentro de la silueta.
+    const arriba=Math.min(cerca,lejos); menu.style.clipPath=p<1?`inset(${arriba-m.top}px ${m.right-der}px ${m.bottom-arriba-al}px ${izq-m.left}px round 16px)`:'';
+    // Cuello: se adelgaza mientras la gota cae y, al cortarse, desaparece.
+    const fino=r*.6*(1-lim((p-.08)/.3)), d=yg-y;
+    if(fino>.4&&Math.abs(d)>1){const a=r*.82*(1-.35*cae), b=rg*.9;
+      cuello.setAttribute('d',`M${x-a} ${y}C${x-fino} ${y+d*.45} ${x-fino} ${y+d*.6} ${x-b} ${yg}L${x+b} ${yg}C${x+fino} ${y+d*.6} ${x+fino} ${y+d*.45} ${x+a} ${y}Z`);cuello.style.fill=col;}
+    else cuello.setAttribute('d','');
+  };
+  const correr=(meta,ms,fin)=>{
+    cancelAnimationFrame(raf); let antes=performance.now(); pintar();
+    const paso=t=>{
+      const dt=Math.min(34,Math.max(0,t-antes))/ms; antes=t; p=meta>p?Math.min(meta,p+dt):Math.max(meta,p-dt); pintar();
+      if(p!==meta)raf=requestAnimationFrame(paso); else fin();
+    };
+    raf=requestAnimationFrame(paso);
+  };
+  const latido=(el,k,ms)=>el?.animate?.(k.map(v=>({scale:v})),{duration:ms,easing:'cubic-bezier(.23,1,.32,1)'});
+  return {
+    abrir(avatar,menu){
+      if(!svg)crear();
+      const a=avatar.getBoundingClientRect(), m={left:menu.offsetLeft+.5,top:menu.offsetTop+.5}; m.right=m.left+menu.offsetWidth-1; m.bottom=m.top+menu.offsetHeight-1;
+      const x=a.left+a.width/2, y=a.top+a.height/2, r=a.width/2; g={x,y,r,m,s:m.top>y?1:-1,avatar,menu}; menu.classList.remove('nf-sale');
+      hueco.setAttribute('d',`M0 0H${innerWidth}V${innerHeight}H0ZM${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`);
+      menu.style.animation='none'; // la gota ya es la entrada: sin esto, al terminar se repetía la aparición normal del menú
+      menu.classList.add('nf-con-gota'); [...menu.children].filter(n=>!n.hidden).forEach((n,i)=>n.style.setProperty('--i',i));
+      svg.getAnimations().forEach(n=>n.cancel()); ver(true); if(!p)latido(avatar,['1 1','.9 1.1','1.05 .95','1 1'],420);
+      correr(1,460,()=>{menu.classList.remove('nf-con-gota');
+        svg.animate([{opacity:1},{opacity:0}],{duration:160}).finished.then(()=>{ver(false);}).catch(()=>{});});
+    },
+    cerrar(menu){
+      if(!g||!svg)return;
+      menu.style.animation=''; menu.classList.remove('nf-con-gota'); menu.classList.add('nf-sale'); setTimeout(()=>menu.classList.remove('nf-sale'),90);
+      svg.getAnimations().forEach(n=>n.cancel()); ver(true);
+      correr(0,250,()=>{ver(false);menu.style.clipPath=''; latido(g.avatar,['1 1','1.1 1.1','1 1'],240);});
+    },
+    quitar(menu){cancelAnimationFrame(raf);p=0;if(svg){svg.getAnimations().forEach(n=>n.cancel());ver(false);}menu.classList.remove('nf-con-gota','nf-sale');menu.style.clipPath=menu.style.animation='';}
+  };
+})();
+/* Mide el botón «Filtros» para que el panel nazca de él, y numera los grupos para escalonarlos. */
+function nfOrigenPanel(id,boton){
+  const s=$(id), b=$(boton); if(!s||s.classList.contains('open'))return;
+  const r=b?.getBoundingClientRect(), w=s.offsetWidth, h=s.offsetHeight;
+  if(r&&r.width&&w){
+    s.style.setProperty('transition','none','important');
+    [['--pt',r.top],['--pr',w-r.right],['--pb',h-r.bottom],['--pl',r.left]].forEach(([k,v])=>s.style.setProperty(k,Math.round(v)+'px'));
+    getComputedStyle(s).clipPath; s.style.removeProperty('transition');
+  }
+  s.querySelectorAll('details').forEach((d,i)=>d.style.setProperty('--i',i));
+}
+/* Al abrir o cerrar el panel, la página toma su ancho final de una vez y solo se desliza: antes se
+   recalculaba todo (tarjetas, tablas y gráficas) en cada cuadro del recorrido. */
+function setupDeslizarPagina(){
+  let pagina=null, margen=0, anim=null;
+  new MutationObserver(()=>{
+    const p=MODULOS_PAGINA.slice(1).map($).find(x=>x&&!x.classList.contains('dashboard-shell-hidden')), m=p?parseFloat(getComputedStyle(p).marginLeft)||0:0;
+    const de=margen-m, misma=p===pagina; pagina=p; margen=m;
+    if(!p||!misma||!de||nfMovimientoReducido())return;
+    const x=parseFloat(getComputedStyle(p).translate)||0; anim?.cancel();
+    anim=p.animate([{translate:x+de+'px 0'},{translate:'0 0'}],{duration:de<0?460:320,easing:'cubic-bezier(.32,.72,0,1)'});
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
+}
+/* Acompaña con el scroll al grupo que se abre, mientras los demás se pliegan. Si la persona mueve el panel, cede. */
+function nfSeguirGrupo(scroller,meta){
+  if(!scroller)return; const de=scroller.scrollTop, t0=performance.now(); let suelto=false;
+  if(nfMovimientoReducido()){requestAnimationFrame(()=>{scroller.scrollTop=meta;});return;}
+  const soltar=()=>{suelto=true;}; ['wheel','touchstart','pointerdown'].forEach(t=>scroller.addEventListener(t,soltar,{once:true,passive:true}));
+  const paso=t=>{if(suelto)return;const k=lim01((t-t0)/320);scroller.scrollTop=de+(meta-de)*(1-Math.pow(1-k,4));if(k<1)requestAnimationFrame(paso);};
+  requestAnimationFrame(paso);
+}
+const lim01=v=>Math.max(0,Math.min(1,v));
+/* El icono del módulo viaja del botón del menú al encabezado de la página que abre. */
+function nfVolarIcono(desde,modulo){
+  const h=$({meta:'metaProgressPage',analysis:'dashboardApp',returns:'returnsPage'}[modulo])?.querySelector('.nf-h1-ico'), b=h?.getBoundingClientRect();
+  if(!b?.width||!desde.width)return;
+  const v=h.cloneNode(true); v.classList.add('nf-vuelo'); v.setAttribute('aria-hidden','true');
+  Object.assign(v.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
+  document.body.appendChild(v); h.style.opacity='0';
+  const fin=()=>{h.style.opacity='';v.remove();};
+  v.animate([{transform:`translate(${desde.left-b.left}px,${desde.top-b.top}px) scale(${desde.width/b.width})`},{transform:'none'}],{duration:460,easing:'cubic-bezier(.32,.72,0,1)'}).finished.then(fin,fin);
+}
+/* Confirma en el propio botón que el archivo se generó. */
+let nfBotonPulsado=null;
+function nfDescargaLista(){
+  const b=nfBotonPulsado; if(!b?.matches('.universal-download,[data-table-download],[data-list-download]')||b.querySelector('.nf-palomita')||nfMovimientoReducido())return;
+  const f=b.querySelector('span,svg'); if(!f)return;
+  b.insertAdjacentHTML('beforeend','<svg class="nf-palomita" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.6 4.5L19 7.5"/></svg>');
+  const c=b.lastElementChild, o={duration:1500};
+  f.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 12px',offset:.14},{opacity:0,translate:'0 -10px',offset:.84},{opacity:1,translate:'0 0'}],o);
+  c.firstElementChild.animate([{strokeDashoffset:1,opacity:0},{strokeDashoffset:1,opacity:1,offset:.12},{strokeDashoffset:0,opacity:1,offset:.32},{strokeDashoffset:0,opacity:1,offset:.8},{strokeDashoffset:0,opacity:0,offset:.88},{strokeDashoffset:0,opacity:0}],{duration:1500}).finished.then(()=>c.remove(),()=>c.remove());
+}
+/* Respuesta al elegir un filtro o un día: un rebote mínimo. Solo con puntero: con teclado la respuesta es inmediata. */
+function setupMovimiento(){
+  setupDeslizarPagina();
+  document.addEventListener('click',e=>{
+    const b=e.target.closest?.('button'); if(b)nfBotonPulsado=b;
+    if(b&&e.detail&&!b.disabled&&b.matches('.compact-filter-btn,.cal-dia')&&!nfMovimientoReducido())b.animate([{scale:'.94'},{scale:'1.03',offset:.55},{scale:'1'}],{duration:240,easing:'ease-out'});
+  },true);
+}
 /* Menú desplegable de la cuenta (posición fija junto al botón que lo abrió). */
 function nfCuentaMenuIniciar(){
   const menu=$('nfCuentaMenu'); let origen=null;
   const items=()=>[...menu.querySelectorAll('.nf-cuenta-item:not([hidden])')];
-  const cerrar=foco=>{if(menu.hidden)return;menu.hidden=true;origen?.setAttribute('aria-expanded','false');if(foco)origen?.focus();origen=null;};
-  const abrir=b=>{
+  const cerrar=(foco,animar)=>{if(menu.hidden)return;menu.hidden=true;if(animar&&!nfMovimientoReducido())nfGota.cerrar(menu);else nfGota.quitar(menu);origen?.setAttribute('aria-expanded','false');if(foco)origen?.focus();origen=null;};
+  const abrir=(b,animar)=>{
     origen=b; menu.hidden=false; b.setAttribute('aria-expanded','true');
     const r=b.getBoundingClientRect(), w=menu.offsetWidth, h=menu.offsetHeight;
     let top=r.bottom+8; if(top+h>innerHeight-8&&r.top-h-8>=8)top=r.top-h-8;
     menu.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px';
     menu.style.top=Math.max(8,top)+'px';
+    if(animar&&!nfMovimientoReducido())nfGota.abrir(b.querySelector('.nf-cuenta-avatar')||b,menu);
     items()[0]?.focus({preventScroll:true});
   };
   document.addEventListener('click',e=>{
     const b=e.target.closest('.nf-cuenta-trigger');
-    if(b){const era=origen===b;cerrar();if(!era)abrir(b);return;}
-    if(!menu.hidden&&(!menu.contains(e.target)||e.target.closest('.nf-cuenta-item')))cerrar();
+    if(b){const era=origen===b, raton=e.detail>0; /* con teclado, sin espera */ cerrar(false,era&&raton);if(!era)abrir(b,raton);return;}
+    if(!menu.hidden&&(!menu.contains(e.target)||e.target.closest('.nf-cuenta-item')))cerrar(false,e.detail>0);
   });
   document.addEventListener('keydown',e=>{
     if(menu.hidden)return;
     if(e.key==='Escape'){e.preventDefault();cerrar(true);}
     else if(e.key==='Tab')cerrar();
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();items().at(e.key==='Home'?0:-1)?.focus();}
     else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const l=items(),i=l.indexOf(document.activeElement);l[(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length]?.focus();}
   });
   addEventListener('resize',()=>cerrar());
@@ -4524,6 +4831,8 @@ function metaResetAllFilters(){
 function semaforoClase(pct){return pct>=100?'ok':pct>=90?'warn':'bad';}
 function semaforoTexto(pct){return pct>=100?'text-emerald-600':pct>=90?'text-amber-600':'text-red-600';}
 function semaforoBorde(pct){return pct>=100?'border-l-emerald-500':pct>=90?'border-l-amber-500':'border-l-red-500';}
+/* Datos con los que está pintada cada página: si no han cambiado, volver a entrar solo la muestra. */
+let metaPintada=null, retPintada=null;
 function renderMetaProgress(){
   if(!$('metaKpiMetaMes'))return;
   const vacio=$('metaEmptyState'), contenido=$('metaContent');
@@ -4617,6 +4926,7 @@ function renderMetaProgress(){
   renderMetaDetalleDiario();
   renderMetaSucursalDia(conMeta);
   nfActualizarKpis($('metaProgressPage'));
+  metaPintada=mainData;
 }
 function renderMetaTrendChart(codigos){
   const canvas=$('chartMetaTendencia'); if(!canvas||!window.Chart)return;
@@ -4648,7 +4958,7 @@ function renderMetaTrendChart(codigos){
       animation:NF_ANIM_RUTINA,
       interaction:{mode:'index',intersect:false},
       plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:12,usePointStyle:true,font:{size:12},color:lxTheme().tx}},tooltip:{backgroundColor:lxTheme().tipBg,titleColor:lxTheme().tipTx,bodyColor:lxTheme().tipTx,cornerRadius:10,padding:12,callbacks:{label:ctx=>`${ctx.dataset.label}: ${money(ctx.parsed.y)}`}}},
-      scales:{y:{ticks:{color:lxTheme().tick,callback:v=>'$'+Number(v).toLocaleString('es-MX')},grid:{color:lxTheme().grid}},x:{ticks:{color:lxTheme().tick},grid:{color:lxTheme().grid},title:{display:true,text:'Día del mes',font:{size:11},color:lxTheme().tick}}}
+      scales:{y:{ticks:{color:lxTheme().tick,callback:v=>'$'+Number(v).toLocaleString('es-MX')},grid:{color:lxTheme().grid}},x:{ticks:{color:lxTheme().tick},grid:{display:false},title:{display:true,text:'Día del mes',font:{size:11},color:lxTheme().tick}}}
     }
   });
   chartExportData.chartMetaTendencia={labels,multi:[{label:'Venta acumulada',data:ventaAcumArr},{label:'Meta acumulada',data:metaAcumArr}]};
@@ -4753,6 +5063,7 @@ function mostrarModulo(id){
   closeAnalysisSidebar();closeMetaSidebar();closeReturnsSidebar();
   MODULOS_PAGINA.forEach(m=>$(m)?.classList.toggle('dashboard-shell-hidden',m!==id));
   const home=id==='homeScreen';
+  nfTemaPorHacer.forEach(g=>{if($(id)?.contains($(g)))nfTemaGrafica(g);});
   document.body.classList.toggle('home-mode',home);document.body.classList.toggle('analysis-mode',!home);
   if(home)document.body.style.overflow='hidden'; else {document.body.style.overflowY='auto';document.body.style.overflowX='hidden';}
   syncFloatingFilterVisibility();
@@ -4767,26 +5078,50 @@ const irAlInicio=()=>window.scrollTo({top:0,left:0,behavior:'auto'});
 function goHome(){mostrarModulo('homeScreen');sincronizarHomeDesdeSelectorPrincipal();irAlInicio();}
 function openAnalysis(){mostrarModulo('dashboardApp');cargarPeriodoSiHaceFalta('analysis');}
 function activateMetaModule(){mostrarModulo('metaProgressPage');etiquetaPeriodo('metaPeriodLabel');}
-function showMetaProgress(){mostrarModulo('metaProgressPage');irAlInicio();etiquetaPeriodo('metaPeriodLabel');if(!cargarPeriodoSiHaceFalta('meta'))renderMetaProgress();}
+function showMetaProgress(){mostrarModulo('metaProgressPage');irAlInicio();etiquetaPeriodo('metaPeriodLabel');if(!cargarPeriodoSiHaceFalta('meta')&&metaPintada!==mainData)renderMetaProgress();}
 function retMostrarPagina(){mostrarModulo('returnsPage');etiquetaPeriodo('retPeriodLabel');}
-function showReturns(){retMostrarPagina();irAlInicio();if(!cargarPeriodoSiHaceFalta('returns'))activateReturnsModule();}
+function showReturns(){retMostrarPagina();irAlInicio();if(!cargarPeriodoSiHaceFalta('returns'))activateReturnsModule(true);}
+/* Cambio de tema: solo las gráficas a la vista se rehacen en el momento; el resto, de una en una en los ratos libres. */
+const nfTemaPorHacer=new Set();
+/* Se mide la tarjeta, no el lienzo: preguntar por algo dentro de una tarjeta fuera de pantalla obligaría a calcularla. */
+function nfGraficasALaVista(){return Object.keys(chartInstances).filter(id=>{
+  const c=chartInstances[id]&&$(id), r=c&&(c.closest('.dashboard-card')||c).getBoundingClientRect();
+  return !!r&&r.height>0&&r.bottom>0&&r.top<innerHeight;});}
+function nfTemaGrafica(id){
+  nfTemaPorHacer.delete(id); if(!window.Chart||!chartInstances[id])return;
+  if(id==='chartMetaTendencia'){lxTemaGraficaMeta();return;}
+  if(!chartLastArgs[id])return;
+  const an=Chart.defaults.animation;Chart.defaults.animation=false;
+  try{createChart(...chartLastArgs[id]);}catch(err){}finally{Chart.defaults.animation=an;}
+}
+let nfTemaTurno=0, nfTemaVT=null;
+function nfTemaSeguir(){
+  if(nfTemaTurno||!nfTemaPorHacer.size)return;
+  const paso=()=>{nfTemaTurno=0;const ids=[...nfTemaPorHacer];if(!ids.length)return;nfTemaGrafica(ids.find(id=>!$(id)?.closest('.dashboard-shell-hidden'))||ids[0]);nfTemaSeguir();};
+  nfTemaTurno=window.requestIdleCallback?requestIdleCallback(paso,{timeout:400}):setTimeout(paso,40);
+}
 function aplicarTema(dark,persist){
   const root=document.documentElement;
+  Object.keys(chartInstances).forEach(id=>nfTemaPorHacer.add(id));
+  const aLaVista=nfGraficasALaVista();
+  const previas=new Set(document.getAnimations?.()||[]);
   const apply=()=>{
     root.setAttribute('data-theme',dark?'dark':'light');
     const meta=document.querySelector('meta[name=color-scheme]');if(meta)meta.content=dark?'dark':'light';
     if(persist!==false){try{localStorage.setItem('nf-theme',dark?'dark':'light');}catch(e){}}
-    if(window.Chart){
-      const T=lxTheme();Chart.defaults.color=T.tick;Chart.defaults.borderColor=T.grid;
-      const an=Chart.defaults.animation;Chart.defaults.animation=false;
-      Object.keys(chartLastArgs).forEach(id=>{if(chartInstances[id]){try{createChart(...chartLastArgs[id]);}catch(err){}}});
-      Chart.defaults.animation=an;
-      lxTemaGraficaMeta();
-    }
+    if(window.Chart){const T=lxTheme();Chart.defaults.color=T.tick;Chart.defaults.borderColor=T.grid;}
+    aLaVista.forEach(nfTemaGrafica);
+    /* Las transiciones de color no aportan nada bajo el círculo y son cientos: se dan por terminadas. */
+    document.getAnimations?.().forEach(x=>{if(window.CSSTransition&&x instanceof CSSTransition&&!previas.has(x))x.finish();});
   };
   const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(persist!==false&&!rm&&document.startViewTransition){try{document.startViewTransition(apply);return;}catch(e){}}
-  apply();
+  if(persist!==false&&!rm&&document.startViewTransition){try{
+    const r=document.activeElement?.getBoundingClientRect?.(), x=r&&r.width<400?r.left+r.width/2:innerWidth/2, y=r&&r.width<400?r.top+r.height/2:0;
+    root.classList.add('nf-cambio-tema');
+    const vt=document.startViewTransition(apply), fin=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    nfTemaVT=vt; vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${fin}px at ${x}px ${y}px)`]},{duration:520,easing:'cubic-bezier(.65,0,.25,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    vt.finished.finally(()=>{if(nfTemaVT!==vt)return;root.classList.remove('nf-cambio-tema');nfTemaSeguir();});return;}catch(e){root.classList.remove('nf-cambio-tema');}}
+  apply(); nfTemaSeguir();
 }
 /* ============ FIN AVANCE DE META ============ */
 function limpiarSucursales(){selectedBranches.clear();selectedSupervisors.clear();actualizarBotonesSupervisores();actualizarBotonesSucursales();if(mainData.length)programarRenderDashboard();}
@@ -4963,6 +5298,7 @@ function nfAnimEntrada(tipo){
 }
 function nfReproducirGrafica(ch){
   if(!ch||!ch.canvas||nfMovimientoReducido())return;
+  ch.resize(); // el tamaño, antes de animar: si llega a medio camino corta la animación
   ch.options.animation=nfAnimEntrada(ch.config.type);
   ch.reset(); ch.update();
   clearTimeout(ch.$nfRestaurar); ch.$nfRestaurar=setTimeout(()=>{if(ch.options)ch.options.animation=NF_ANIM_RUTINA;},1800);
@@ -5038,7 +5374,9 @@ function nfAlEntrar(entradas){
   let iP=0,iF=0;
   vistas.forEach(e=>{const el=e.target; nfObservador.unobserve(el);
     const fila=el.matches('tr,li');
-    nfRevelar(el,fila?Math.min(iF++*38,456):Math.min(iP++*75,450));});
+    nfRevelar(el,fila?Math.min(iF++*38,456):Math.min(iP++*75,450));
+    // Las filas se preparan cuando su tarjeta entra, no todas al abrir la página.
+    if(el.matches('.dashboard-card'))el.querySelectorAll('tbody tr, ul > li').forEach(nfEsperar);});
 }
 /* Filas nuevas (re-render de una tabla): las que caen fuera de la vista esperan su turno;
    las que ya están a la vista aparecen sin animación, para que filtrar no parpadee. */
@@ -5051,7 +5389,9 @@ function nfVigilarFilasNuevas(pagina){
   nfMutaciones?.disconnect();
   nfMutaciones=new MutationObserver(ms=>{
     const nuevas=[]; ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches(NF_SEL_FILA))nuevas.push(n);}));
-    nuevas.forEach(n=>{if(nfFueraDeVista(n))nfEsperar(n);});
+    /* Primero se mide todo y después se escribe: alternarlo obligaba a recalcular la página por cada fila. */
+    const donde=new Map(), sitio=c=>{if(!donde.has(c)){const r=c.getBoundingClientRect();donde.set(c,c.classList.contains('nf-wait')||!r.height||r.bottom<0?0:r.top>innerHeight?1:2);}return donde.get(c);};
+    nuevas.filter(n=>{const c=n.closest('.dashboard-card'),d=c?sitio(c):2;return d===1||(d===2&&nfFueraDeVista(n));}).forEach(nfEsperar);
   });
   nfMutaciones.observe(pagina,{childList:true,subtree:true});
 }
@@ -5064,7 +5404,7 @@ function nfEntrada(pagina){
   if(nfMovimientoReducido()||!('IntersectionObserver' in window)){pagina.classList.remove('nf-intro');cards.forEach(c=>c.classList.add('nf-play'));return;}
   nfPaginaActiva=pagina; pagina.classList.add('nf-intro');
   nfObservador=new IntersectionObserver(nfAlEntrar,{threshold:.06,rootMargin:'0px 0px -4% 0px'});
-  pagina.querySelectorAll(NF_SEL_PIEZA+','+NF_SEL_FILA).forEach(nfEsperar);
+  pagina.querySelectorAll(NF_SEL_PIEZA).forEach(nfEsperar);
   nfVigilarFilasNuevas(pagina);
   /* Red de seguridad: si el observador no avisa nada en 2 s (navegador que no está pintando), se muestra todo
      sin animación; nunca debe quedar la página en blanco. */
@@ -5296,7 +5636,7 @@ function asegurarBotonOrden(id){
 }
 const RET_LIMITE_PCT=2; // Máximo permitido de devolución sobre la venta (%)
 const LX_PAL={light:['#d9a21b','#2f6fed','#e0525e','#12a594','#8b5cf6','#f08c2e','#16a34a','#e5489b','#0ea5e9','#9aa82a','#6366f1','#ef6a3a'],dark:['#5b8cff','#b57bff','#22e0f0','#3ee0a0','#4fb0ff','#ffb454','#ff6b81','#8f8cff','#d28cff','#38c8ff','#ffd166','#ff7ad0']};
-function lxTheme(){return document.documentElement.getAttribute('data-theme')==='dark'?{pal:LX_PAL.dark,ac:'#4da3ff',acFill:'rgba(77,163,255,.22)',acTop:'rgba(77,163,255,.20)',acBot:'rgba(77,163,255,0)',barA:'40',pieA:'E6',pieB:'#14161d',limA:'44',glow:8,glowLine:7,glowArc:5,bad:'#ff6b81',good:'#3ee0a0',tx:'#e2e7f2',tick:'#c5cde0',grid:'rgba(255,255,255,.09)',pie:'#14161d',tipBg:'rgba(10,11,16,.94)',tipTx:'#eef0f5',tipBd:'rgba(124,156,255,.35)',gold:'#f0b86b'}:{pal:LX_PAL.light,ac:'#2f6fed',acFill:'rgba(47,111,237,.14)',acTop:'rgba(47,111,237,0)',acBot:'rgba(47,111,237,0)',barA:'EB',pieA:'FF',pieB:'#fbf9f4',limA:'D9',glow:0,bad:'#dc2626',good:'#10b981',tx:'#454a53',tick:'#666b75',grid:'rgba(110,92,52,.13)',pie:'#fbf9f4',tipBg:'rgba(29,32,36,.94)',tipTx:'#fff',tipBd:'rgba(184,146,74,.4)',gold:'#f08c2e'};}
+function lxTheme(){return document.documentElement.getAttribute('data-theme')==='dark'?{pal:LX_PAL.dark,ac:'#4da3ff',acFill:'rgba(77,163,255,.22)',acTop:'rgba(77,163,255,.20)',acBot:'rgba(77,163,255,0)',barA:'40',pieA:'E6',pieB:'#14161d',limA:'44',glow:8,glowLine:7,glowArc:5,bad:'#ff6b81',good:'#3ee0a0',tx:'#e2e7f2',tick:'#c5cde0',grid:'rgba(255,255,255,.09)',pie:'#14161d',tipBg:'rgba(10,11,16,.94)',tipTx:'#eef0f5',tipBd:'rgba(124,156,255,.35)',gold:'#f0b86b'}:{pal:LX_PAL.light,ac:'#2f6fed',acFill:'rgba(47,111,237,.14)',acTop:'rgba(47,111,237,.2)',acBot:'rgba(47,111,237,0)',barA:'EB',pieA:'FF',pieB:'#fbf9f4',limA:'D9',glow:0,bad:'#dc2626',good:'#10b981',tx:'#454a53',tick:'#666b75',grid:'rgba(110,92,52,.13)',pie:'#fbf9f4',tipBg:'rgba(29,32,36,.94)',tipTx:'#fff',tipBd:'rgba(184,146,74,.4)',gold:'#f08c2e'};}
 function lxA(c,a){const m=/^#([0-9a-f]{6})/i.exec(c||'');if(!m)return c;const n=parseInt(m[1],16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 /* El brillo se dibuja con la posición del cuadro ACTUAL (getProps(...,false)); con true usaba la final
    y, durante la animación, el contorno aparecía ya en su altura final mientras la barra aún subía. */
@@ -5315,6 +5655,11 @@ if(t==='bar'&&el.horizontal){const p=el.getProps(['x','y','base','height'],false
 else if(t==='bar'){const p=el.getProps(['x','y','base','width'],false),h=Math.abs(p.base-p.y);if(h<1){c.restore();return;}const l=p.x-p.width/2,tp=Math.min(p.y,p.base);if(c.roundRect)c.roundRect(l,tp,p.width,h,7);else c.rect(l,tp,p.width,h);}
 else{const p=el.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],false);c.lineWidth=2;c.shadowBlur=T.glowArc*dpr;c.arc(p.x,p.y,p.outerRadius-1,p.startAngle,p.endAngle);if(p.innerRadius>0){c.stroke();c.beginPath();c.arc(p.x,p.y,p.innerRadius+1,p.startAngle,p.endAngle);}}
 if(t==='bar'){c.shadowColor=lxA(col,.6);c.stroke();c.shadowColor='transparent';c.shadowBlur=0;c.globalAlpha=.28;c.lineWidth=3.5;c.stroke();c.globalAlpha=1;c.lineWidth=1.5;c.stroke();}else c.stroke();c.restore();});}};
+/* Relleno de barra en degradado de su mismo color: más denso en la punta, donde está el dato. */
+function lxBarra(col){const T=lxTheme(),[a,b]=T.glow?[.55,.1]:[1,.66];return cx=>{const c=Array.isArray(col)?col[cx.dataIndex]||col[0]:col,r=cx.chart.chartArea;if(!r)return c;
+  /* El mismo degradado sirve para todas las barras de ese color mientras la gráfica no cambie de tamaño. */
+  const h=cx.chart.options.indexAxis==='y',m=cx.chart.$nfGrad??=new Map(),k=[c,a,h,r.left,r.right,r.top,r.bottom].join();if(m.has(k))return m.get(k);if(m.size>40)m.clear();
+  const g=h?cx.chart.ctx.createLinearGradient(r.right,0,r.left,0):cx.chart.ctx.createLinearGradient(0,r.top,0,r.bottom);g.addColorStop(0,lxA(c,a));g.addColorStop(1,lxA(c,b));m.set(k,g);return g;};}
 const chartLastArgs={};
 let ccDiasMetric='pedidos';
 function renderGraficaCCDias(){const a=window.__ccDiasData;if(!a)return;const u=ccDiasMetric==='ingresos';
@@ -5332,7 +5677,7 @@ function lxGauge(pct,cls,exp){const L=314.16,p=Math.max(0,Math.min(100,Number(pc
   const n=document.getElementById('lxGaugeNeedle');if(n)n.style.transform='rotate('+(p*1.8)+'deg)';
   const m=document.getElementById('lxGaugeExp');if(m){if(exp==null||!isFinite(exp)){m.style.display='none';}else{const e=Math.max(0,Math.min(100,exp)),a=Math.PI*e/100,c=Math.cos(a),sn=Math.sin(a);m.setAttribute('x1',120-88*c);m.setAttribute('y1',120-88*sn);m.setAttribute('x2',120-114*c);m.setAttribute('y2',120-114*sn);m.style.display='';}}}
 if(window.Chart){Chart.defaults.font.family="'Manrope',system-ui,sans-serif";}
-function lxTemaGraficaMeta(){const c=chartInstances.chartMetaTendencia;if(!c)return;const T=lxTheme();try{const d=c.data.datasets;d[0].borderColor=T.ac;d[0].backgroundColor=T.acFill;if(d[1])d[1].borderColor=T.gold;const o=c.options,p=o.plugins;p.legend.labels.color=T.tx;Object.assign(p.tooltip,{backgroundColor:T.tipBg,titleColor:T.tipTx,bodyColor:T.tipTx});['x','y'].forEach(k=>{const sc=o.scales[k];sc.ticks=Object.assign(sc.ticks||{},{color:T.tick});sc.grid={color:T.grid};});o.scales.x.title.color=T.tick;c.update('none');}catch(e){}}
+function lxTemaGraficaMeta(){const c=chartInstances.chartMetaTendencia;if(!c)return;const T=lxTheme();try{const d=c.data.datasets;d[0].borderColor=T.ac;d[0].backgroundColor=T.acFill;if(d[1])d[1].borderColor=T.gold;const o=c.options,p=o.plugins;p.legend.labels.color=T.tx;Object.assign(p.tooltip,{backgroundColor:T.tipBg,titleColor:T.tipTx,bodyColor:T.tipTx});['x','y'].forEach(k=>{const sc=o.scales[k];sc.ticks=Object.assign(sc.ticks||{},{color:T.tick});sc.grid=k==='x'?{display:false}:{color:T.grid};});o.scales.x.title.color=T.tick;c.update('none');}catch(e){}}
 const nfCelular=window.matchMedia?matchMedia('(max-width: 640px)'):{matches:false};
 /* Al cruzar el ancho de celular (girar el teléfono), se rehacen las gráficas por sucursal con la otra orientación. */
 nfCelular.addEventListener?.('change',()=>{document.querySelectorAll('.sucursal-compact canvas').forEach(c=>{const a=chartLastArgs[c.id];if(a&&chartInstances[c.id])createChart(...a);});});
@@ -5352,10 +5697,10 @@ function createChart(id,type,labels,data,label,extra){
   if(type==='line'){backgroundColor=(cx)=>{const a=cx.chart.chartArea;if(!a)return LXT.acFill;const g=cx.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,LXT.acTop);g.addColorStop(1,LXT.acBot);return g;};borderColor=LXT.ac;borderWidth=LXT.glow?2.5:3;pointBackgroundColor=LXT.ac;}
   /* Barras de una sola serie: un solo color. El color de cada barra no significaba nada y competía con el dato;
      la paleta de varios colores queda para los pasteles, donde sí distingue categorías. */
-  if(type==='bar'){const uno=labels.map(()=>LXT.ac);backgroundColor=uno.map(c=>c+LXT.barA);borderColor=uno;borderWidth=LXT.glow?1.5:1;}
-  if(type==='doughnut'||type==='pie'){backgroundColor=colors.map(c=>c+LXT.pieA);borderColor=LXT.pieB||colors;borderWidth=2;}
+  if(type==='bar'){const uno=labels.map(()=>LXT.ac);backgroundColor=lxBarra(LXT.ac);borderColor=uno;borderWidth=LXT.glow?1.5:0;}
+  if(type==='doughnut'||type==='pie'){backgroundColor=colors.map(c=>c+LXT.pieA);borderColor=LXT.pieB||colors;borderWidth=labels.length>1?2:0;}
   const limite=(type==='bar'&&extra&&typeof extra.limit==='number')?extra.limit:null;
-  if(limite!==null){backgroundColor=data.map(v=>(Number(v)>limite?LXT.bad:LXT.good)+LXT.limA);borderColor=data.map(v=>Number(v)>limite?LXT.bad:LXT.good);}
+  if(limite!==null){borderColor=data.map(v=>Number(v)>limite?LXT.bad:LXT.good);backgroundColor=lxBarra(borderColor);}
   /* En celular las gráficas por sucursal van en barras horizontales, una sucursal por renglón,
      y el contenedor crece con el número de sucursales. */
   const horizontal=type==='bar'&&limite===null&&nfCelular.matches&&!!el.closest('.sucursal-compact');
@@ -5370,16 +5715,16 @@ function createChart(id,type,labels,data,label,extra){
   const previa=chartInstances[id];
   if(previa&&previa.config.type===type&&previa.canvas===el&&limite===null&&Chart.defaults.animation!==false&&(previa.options.indexAxis==='y')===horizontal){
     previa.data.labels=labels; const ds=previa.data.datasets[0];
-    Object.assign(ds,{label,data,backgroundColor,borderColor});
+    Object.assign(ds,{label,data,backgroundColor,borderColor,borderWidth});
     previa.update(); chartExportData[id]={labels,data,label}; return;
   }
   if(previa)previa.destroy();
   chartInstances[id]=new Chart(ctx,{
     type,
-    data:{labels,datasets:[{label,data,backgroundColor,borderColor,borderWidth,pointBackgroundColor,pointBorderColor,pointBorderWidth:2,borderRadius:type==='bar'?7:0,tension:type==='line'?.34:0,fill:type==='line'}]},
-    plugins:[lxGlow].concat(limite!==null?[{id:'limiteMaximo',afterDatasetsDraw(chart){const sc=chart.scales.y;if(!sc)return;const y=sc.getPixelForValue(limite),a=chart.chartArea,c=chart.ctx;c.save();c.strokeStyle='#dc2626';c.lineWidth=1.5;c.setLineDash([6,4]);c.beginPath();c.moveTo(a.left,y);c.lineTo(a.right,y);c.stroke();c.setLineDash([]);c.fillStyle='#dc2626';c.font='bold 11px sans-serif';c.textAlign='right';c.fillText(extra.limitLabel||('Máx. '+limite+'%'),a.right-4,y-5);c.restore();}}]:[]),
+    data:{labels,datasets:[{label,data,backgroundColor,borderColor,borderWidth,pointBackgroundColor,pointBorderColor,pointBorderWidth:2,borderRadius:type==='bar'?7:0,maxBarThickness:96,hoverOffset:8,pointRadius:labels.length>20?0:3,pointHoverRadius:6,tension:type==='line'?.34:0,fill:type==='line'}]},
+    plugins:[lxGlow].concat(limite!==null?[{id:'limiteMaximo',afterDatasetsDraw(chart){const sc=chart.scales.y;if(!sc)return;const y=sc.getPixelForValue(limite),a=chart.chartArea,c=chart.ctx;c.save();c.strokeStyle='#dc2626';c.lineWidth=1.5;c.setLineDash([6,4]);c.beginPath();c.moveTo(a.left,y);c.lineTo(a.right,y);c.stroke();c.setLineDash([]);const t=extra.limitLabel||('Máx. '+limite+'%');c.font='700 11.5px Manrope,sans-serif';const an=c.measureText(t).width;c.fillStyle='#dc2626';c.beginPath();if(c.roundRect)c.roundRect(a.right-an-20,y-28,an+16,21,7);else c.rect(a.right-an-20,y-28,an+16,21);c.fill();c.fillStyle='#fff';c.textBaseline='middle';c.fillText(t,a.right-an-12,y-17);c.restore();}}]:[]),
     options:{
-      responsive:true,maintainAspectRatio:false,
+      responsive:true,maintainAspectRatio:false,layout:{padding:type==='doughnut'||type==='pie'?8:0},cutout:type==='doughnut'?'60%':0,
       animation:NF_ANIM_RUTINA,
       interaction:(type==='doughnut'||type==='pie')?{mode:'nearest',intersect:true}:{mode:'index',intersect:false},
       plugins:{
@@ -5391,7 +5736,7 @@ function createChart(id,type,labels,data,label,extra){
         x:{beginAtZero:true,position:'top',ticks:{color:LXT.tick,font:{weight:'600',size:10},maxTicksLimit:4},grid:{color:LXT.grid}},
         y:{ticks:{color:LXT.tick,font:{weight:'600',size:10},autoSkip:false},grid:{display:false}}
       }:(type==='bar'||type==='line')?{
-        x:{ticks:{color:LXT.tick,font:{weight:'600',size:11}},grid:{color:LXT.grid}},
+        x:{ticks:{color:LXT.tick,font:{weight:'600',size:11}},grid:{display:false}},
         y:{beginAtZero:true,suggestedMax:(limite!==null?limite*1.3:undefined),ticks:{color:LXT.tick,font:{weight:'600',size:11}},grid:{color:LXT.grid}}
       }:{},
     }
@@ -5452,7 +5797,7 @@ function setupSidebar(){
   $('metaBtnLimpiarMetodosPago')?.addEventListener('click',metaLimpiarMetodosPago);
   document.querySelectorAll('.theme-toggle-btn').forEach(b=>b.addEventListener('click',()=>{const isDark=document.documentElement.getAttribute('data-theme')==='dark';aplicarTema(!isDark);}));
   initDevoluciones();
-  document.querySelectorAll('.module-button[data-module]').forEach(b=>b.addEventListener('click',()=>irAModulo(b.dataset.module)));ensureUniversalDownloadButtons();
+  document.querySelectorAll('.module-button[data-module]').forEach(b=>b.addEventListener('click',e=>{const de=b.querySelector('.module-icon')?.getBoundingClientRect(), vuela=e.detail&&de&&!nfMovimientoReducido();irAModulo(b.dataset.module);if(vuela&&periodoCargado())nfVolarIcono(de,b.dataset.module);}));ensureUniversalDownloadButtons();
 }
 function makeSidebarGroup(title,icon,content,open=false){
   const detail=document.createElement('details'); detail.className='sidebar-filter-group'; if(open) detail.open=true;
@@ -5498,12 +5843,12 @@ function bindExclusiveSidebarAccordions(){
       if(!detail.open)return;
       const scroller=detail.closest('.analysis-sidebar-scroll');
       const all=[...(scroller||document).querySelectorAll('details.sidebar-filter-group, details.filter-accordion')];
-      all.forEach(other=>{if(other!==detail)other.open=false;});
-      requestAnimationFrame(()=>{
-        if(!scroller)return;
-        const top=detail.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-10;
-        scroller.scrollTo({top:Math.max(0,top),behavior:'smooth'});
-      });
+      // El destino se calcula como quedará el panel, no como está a medio plegar.
+      let top=scroller?detail.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-10:0;
+      all.forEach(other=>{if(other===detail||!other.open)return;
+        if(other.compareDocumentPosition(detail)&4)top-=other.offsetHeight-other.querySelector('summary').offsetHeight;
+        other.open=false;});
+      nfSeguirGrupo(scroller,Math.max(0,top));
     });
     detail.dataset.exclusiveBound='1';
   });
@@ -5531,17 +5876,11 @@ function syncFloatingFilterVisibility(){
   const fr=$('floatingReturnsFiltersButton'), rp=$('returnsPage');
   if(fr){const visibleRet=rp&&!rp.classList.contains('dashboard-shell-hidden')&&!document.body.classList.contains('sidebar-open');fr.classList.toggle('hidden-float',!visibleRet);}
 }
+/* Respaldo tras abrir o cerrar un panel: cada gráfica ya se ajusta sola a su tarjeta; aquí solo se confirma, una vez, con las que están a la vista. */
+let nfAjusteTurno=0;
 function refreshDashboardLayout(){
-  document.documentElement.style.setProperty('--nf-sidebar', getComputedStyle(document.documentElement).getPropertyValue('--nf-sidebar') || '410px');
-  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
-  setTimeout(()=>{
-    window.dispatchEvent(new Event('resize'));
-    Object.values(chartInstances||{}).forEach(c=>{try{c.resize();}catch(_){}});
-  },80);
-  setTimeout(()=>{
-    window.dispatchEvent(new Event('resize'));
-    Object.values(chartInstances||{}).forEach(c=>{try{c.resize();}catch(_){}});
-  },420);
+  clearTimeout(nfAjusteTurno);
+  nfAjusteTurno=setTimeout(()=>{nfGraficasALaVista().forEach(id=>{try{chartInstances[id].resize();}catch(_){}});},480);
 }
 function closeAllSidebarAccordions(){
   document.querySelectorAll('#sidebarMount details[open], #metaSidebarMount details[open], #returnsSidebarMount details[open]').forEach(d=>d.open=false);
@@ -5549,6 +5888,7 @@ function closeAllSidebarAccordions(){
 function openAnalysisSidebar(){
   const s=$('analysisSidebar');
   if(!s)return;
+  nfOrigenPanel('analysisSidebar','floatingFiltersButton');
   closeAllSidebarAccordions();
   s.classList.add('open');
   s.setAttribute('aria-hidden','false');
@@ -5568,6 +5908,7 @@ function closeAnalysisSidebar(){
 function openMetaSidebar(){
   const s=$('metaSidebar');
   if(!s)return;
+  nfOrigenPanel('metaSidebar','floatingMetaFiltersButton');
   closeAllSidebarAccordions();
   s.classList.add('open');
   s.setAttribute('aria-hidden','false');
@@ -5725,6 +6066,7 @@ function retFiltradas(){
   });
 }
 function renderDevoluciones(){
+  retPintada=null;
   if(!$('retKpiTotal'))return;
   const vacio=$('retEmptyState'), cont=$('retContent');
   if(!retData.length){
@@ -5813,16 +6155,18 @@ function renderDevoluciones(){
     `<tr><td class="${td} text-center">${rank(i)}</td><td class="${td} font-medium text-slate-700">${escapeHtml(f.folio)}</td><td class="${td} text-slate-600">${escapeHtml(f.suc)}</td><td class="${td} text-slate-500">${formatearFecha(f.fecha)}</td><td class="${td} text-center font-semibold text-amber-600">${retNum(f.piezas)}</td><td class="${td} text-center text-slate-500">${f.items.size}</td><td class="${td} text-right font-bold text-indigo-600">${money(f.monto)}${bar(f.monto,maxFol)}</td></tr>`).join(''),7);
 }
 /* ----- Navegación del módulo ----- */
-function openReturnsSidebar(){const s=$('returnsSidebar');if(!s)return;closeAllSidebarAccordions();s.classList.add('open');s.setAttribute('aria-hidden','false');document.body.classList.add('sidebar-open');syncFloatingFilterVisibility();refreshDashboardLayout();}
+function openReturnsSidebar(){const s=$('returnsSidebar');if(!s)return;nfOrigenPanel('returnsSidebar','floatingReturnsFiltersButton');closeAllSidebarAccordions();s.classList.add('open');s.setAttribute('aria-hidden','false');document.body.classList.add('sidebar-open');syncFloatingFilterVisibility();refreshDashboardLayout();}
 function closeReturnsSidebar(){const s=$('returnsSidebar');s?.classList.remove('open');s?.setAttribute('aria-hidden','true');if(!$('analysisSidebar')?.classList.contains('open')&&!$('metaSidebar')?.classList.contains('open'))document.body.classList.remove('sidebar-open');syncFloatingFilterVisibility();refreshDashboardLayout();}
-async function activateReturnsModule(){
-  retMostrarPagina();
+async function activateReturnsModule(yaVisible){
+  if(!yaVisible)retMostrarPagina();
   if($('retYearSelector')&&loadedYear)$('retYearSelector').value=String(loadedYear);
   if($('retMonthSelector')&&loadedMonth)$('retMonthSelector').value=loadedMonth;
+  if(retPintada&&retPintada.d===retData&&retPintada.m===mainData)return;
   retConstruirVenta();
   const vacio=$('retEmptyState'); if(vacio&&!retData.length){vacio.classList.remove('dashboard-shell-hidden');vacio.textContent='Cargando devoluciones...';$('retContent')?.classList.add('dashboard-shell-hidden');}
   await cargarDevolucionesPeriodo();
   cargarFiltrosDevoluciones(); renderDevoluciones();
+  if(retData.length)retPintada={d:retData,m:mainData};
 }
 function initDevoluciones(){
   $('floatingReturnsFiltersButton')?.addEventListener('click',openReturnsSidebar);
@@ -5942,7 +6286,20 @@ function setupSidebarA11y(){
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
     paneles.forEach(([id,cerrar,fab])=>{const s=$(id);if(s&&s.classList.contains('open')){cerrar();$(fab)?.focus({preventScroll:true});}});});
 }
+/* Acabado: luz que sigue al cursor en las tarjetas y nombre escrito cuando falta el archivo del logo. */
+function setupAcabado(){
+  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+    let ev=null;
+    document.addEventListener('pointermove',e=>{
+      if(!ev)requestAnimationFrame(()=>{const t=ev.target.closest?.('.kpi-card,.dashboard-card');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--mx',ev.clientX-r.left+'px');t.style.setProperty('--my',ev.clientY-r.top+'px');}ev=null;});
+      ev=e;
+    },{passive:true});
+  }
+  document.querySelectorAll('.home-logo').forEach(img=>{const falta=()=>img.parentNode.classList.add('sin-logo');
+    if(img.complete&&!img.naturalWidth)falta(); else img.addEventListener('error',falta,{once:true});});
+}
 function setupListeners(){
+  setupAcabado(); setupMovimiento();
   setupEasterEgg(); setupLightDismissFallback(); setupSidebarA11y();
   btn?.addEventListener('click',()=>{pendingModuleAfterLoad='analysis';cargarDesdeTurso();}); $('changeMonthBtn')?.addEventListener('click',openAnalysisSidebar);
   fechaInicio?.addEventListener('change',aplicarFiltroFechas);fechaFin?.addEventListener('change',aplicarFiltroFechas);horaInicioFiltro?.addEventListener('change',aplicarFiltroHorario);horaFinFiltro?.addEventListener('change',aplicarFiltroHorario);
@@ -5988,7 +6345,7 @@ function downloadExcel(name,hojas){
       XLSX.utils.book_append_sheet(wb,ws,n);
     });
     const url=URL.createObjectURL(new Blob([nfExcelConFormato(wb,hojas)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();nfDescargaLista();
     setTimeout(()=>URL.revokeObjectURL(url),10000);
   }catch(err){
     console.error('Error exportando a Excel:',err);
